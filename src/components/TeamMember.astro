@@ -1,0 +1,27 @@
+---
+interface Props {
+	id: string;
+	name: string;
+	role: string;
+}
+const { id, name, role } = Astro.props;
+---
+
+<article
+	id={id}
+	aria-labelledby={`${id}-name`}
+	class="mx-auto grid max-w-6xl scroll-mt-24 items-start gap-6 md:scroll-mt-48 lg:grid-cols-[2fr_3fr] lg:gap-16"
+>
+	<div class="mx-auto w-full max-w-64 md:max-w-xs lg:sticky lg:top-48 lg:max-w-md">
+		<slot name="portrait" />
+	</div>
+	<div>
+		<div class="mb-6 text-center lg:text-left">
+			<h2 id={`${id}-name`} class="text-3xl font-serif text-brand-dark mb-2">{name}</h2>
+			<span class="text-brand-gold uppercase tracking-widest text-xs font-bold block">{role}</span>
+		</div>
+		<div class="space-y-5 text-gray-600 font-light leading-relaxed md:text-lg md:leading-relaxed">
+			<slot />
+		</div>
+	</div>
+</article>

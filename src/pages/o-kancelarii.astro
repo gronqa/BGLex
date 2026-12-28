@@ -2,6 +2,7 @@
 import Layout from '../layouts/Layout.astro';
 import Header from '../components/Header';
 import Footer from '../components/Footer';
+import TeamMember from '../components/TeamMember.astro';
 import { portrait } from '../data/firm';
 import { Shield, Award, Users } from 'lucide-react';
 ---
@@ -25,50 +26,74 @@ import { Shield, Award, Users } from 'lucide-react';
 				</p>
 			</div>
 
-			<div class="mx-auto grid max-w-6xl items-start gap-6 lg:grid-cols-[2fr_3fr] lg:gap-16">
+			<TeamMember id="barbara-babka" name="Barbara Babka" role="Adwokat">
 				<img
+					slot="portrait"
 					src={portrait.src}
 					width={portrait.width}
 					height={portrait.height}
 					alt="Adwokat Barbara Babka"
-					class="mx-auto w-full max-w-64 rounded-full md:max-w-xs lg:sticky lg:top-48 lg:max-w-md"
+					class="w-full rounded-full"
 				/>
-				<div>
-					<div class="mb-6 text-center lg:text-left">
-						<h2 class="text-3xl font-serif text-brand-dark mb-2">Barbara Babka</h2>
-						<span class="text-brand-gold uppercase tracking-widest text-xs font-bold block">Adwokat</span>
-					</div>
-					<div class="space-y-5 text-gray-600 font-light leading-relaxed md:text-lg md:leading-relaxed">
-						<p>
-							Absolwentka Wydziału Prawa i Administracji Uniwersytetu Śląskiego w Katowicach, gdzie w 2011 roku ukończyła studia na kierunku prawo, oraz Wydziału Nauk Społecznych tej uczelni na kierunku politologia, ze specjalizacją samorządową. Ukończyła również studia podyplomowe z zakresu strategii podatkowych na Uniwersytecie Ekonomicznym w Katowicach. W 2018 roku zdała egzamin adwokacki.
-						</p>
-						<p>
-							Posiada wieloletnie doświadczenie w reprezentowaniu klientów indywidualnych oraz przedsiębiorców, ze szczególnym uwzględnieniem postępowań o wysokim stopniu złożoności prawnej i faktycznej.
-						</p>
-						<p>
-							Istotny obszar jej praktyki zawodowej stanowi prawo karne, w tym sprawy dotyczące przestępczości zorganizowanej. Występuje zarówno w charakterze obrońcy, jak i pełnomocnika osób pokrzywdzonych oraz oskarżycieli posiłkowych, zapewniając pomoc prawną na wszystkich etapach postępowania karnego.
-						</p>
-						<p>
-							Zajmuje się także sprawami z zakresu prawa karnego wykonawczego, w szczególności dotyczącymi odbywania kary pozbawienia wolności w systemie dozoru elektronicznego, odroczenia wykonania kary, przerwy w jej odbywaniu oraz warunkowego przedterminowego zwolnienia.
-						</p>
-						<p>
-							Szczególne miejsce w jej praktyce zawodowej zajmuje również prawo rodzinne. Prowadzi sprawy o rozwód, w tym rozwody z orzekaniem o winie, ze szczególnym uwzględnieniem spraw o złożonym charakterze faktycznym i dowodowym. Reprezentuje klientów w sprawach dotyczących władzy rodzicielskiej, kontaktów z małoletnimi dziećmi, przeciwdziałania alienacji rodzicielskiej, pieczy zastępczej oraz obowiązku alimentacyjnego.
-						</p>
-						<p>
-							Jej doświadczenie obejmuje także szeroko rozumiane prawo cywilne, w szczególności sprawy spadkowe, sprawy o podział majątku, regulowanie stanu prawnego nieruchomości, zniesienie współwłasności, sprawy mieszkaniowe oraz ochronę dóbr osobistych. Istotny obszar jej praktyki cywilistycznej stanowi również dochodzenie roszczeń o odszkodowanie i zadośćuczynienie za doznaną krzywdę.
-						</p>
-						<p>
-							W ramach obsługi prawnej przedsiębiorców zajmuje się sprawami gospodarczymi oraz zagadnieniami z zakresu prawa pracy, w tym opracowywaniem i opiniowaniem regulaminów pracy, regulaminów wynagradzania oraz innych wewnątrzzakładowych aktów prawa pracy.
-						</p>
-						<p>
-							Reprezentuje klientów przed organami ścigania, sądami powszechnymi oraz Sądem Najwyższym, zapewniając kompleksową pomoc prawną zarówno na etapie doradztwa, jak i reprezentacji procesowej.
-						</p>
-						<p>
-							W swojej praktyce zawodowej szczególną wagę przywiązuje do wnikliwej analizy materiału dowodowego, precyzyjnej argumentacji prawnej oraz opracowywania indywidualnych strategii procesowych. Łączy wiedzę prawniczą z analitycznym podejściem do powierzonych spraw, konsekwencją w działaniu oraz dbałością o ochronę interesów klienta.
-						</p>
+				<p>
+					Absolwentka Wydziału Prawa i Administracji Uniwersytetu Śląskiego w Katowicach, gdzie w 2011 roku ukończyła studia na kierunku prawo, oraz Wydziału Nauk Społecznych tej uczelni na kierunku politologia, ze specjalizacją samorządową. Ukończyła również studia podyplomowe z zakresu strategii podatkowych na Uniwersytecie Ekonomicznym w Katowicach. W 2018 roku zdała egzamin adwokacki.
+				</p>
+				<p>
+					Posiada wieloletnie doświadczenie w reprezentowaniu klientów indywidualnych oraz przedsiębiorców, ze szczególnym uwzględnieniem postępowań o wysokim stopniu złożoności prawnej i faktycznej.
+				</p>
+				<p>
+					Istotny obszar jej praktyki zawodowej stanowi prawo karne, w tym sprawy dotyczące przestępczości zorganizowanej. Występuje zarówno w charakterze obrońcy, jak i pełnomocnika osób pokrzywdzonych oraz oskarżycieli posiłkowych, zapewniając pomoc prawną na wszystkich etapach postępowania karnego.
+				</p>
+				<p>
+					Zajmuje się także sprawami z zakresu prawa karnego wykonawczego, w szczególności dotyczącymi odbywania kary pozbawienia wolności w systemie dozoru elektronicznego, odroczenia wykonania kary, przerwy w jej odbywaniu oraz warunkowego przedterminowego zwolnienia.
+				</p>
+				<p>
+					Szczególne miejsce w jej praktyce zawodowej zajmuje również prawo rodzinne. Prowadzi sprawy o rozwód, w tym rozwody z orzekaniem o winie, ze szczególnym uwzględnieniem spraw o złożonym charakterze faktycznym i dowodowym. Reprezentuje klientów w sprawach dotyczących władzy rodzicielskiej, kontaktów z małoletnimi dziećmi, przeciwdziałania alienacji rodzicielskiej, pieczy zastępczej oraz obowiązku alimentacyjnego.
+				</p>
+				<p>
+					Jej doświadczenie obejmuje także szeroko rozumiane prawo cywilne, w szczególności sprawy spadkowe, sprawy o podział majątku, regulowanie stanu prawnego nieruchomości, zniesienie współwłasności, sprawy mieszkaniowe oraz ochronę dóbr osobistych. Istotny obszar jej praktyki cywilistycznej stanowi również dochodzenie roszczeń o odszkodowanie i zadośćuczynienie za doznaną krzywdę.
+				</p>
+				<p>
+					W ramach obsługi prawnej przedsiębiorców zajmuje się sprawami gospodarczymi oraz zagadnieniami z zakresu prawa pracy, w tym opracowywaniem i opiniowaniem regulaminów pracy, regulaminów wynagradzania oraz innych wewnątrzzakładowych aktów prawa pracy.
+				</p>
+				<p>
+					Reprezentuje klientów przed organami ścigania, sądami powszechnymi oraz Sądem Najwyższym, zapewniając kompleksową pomoc prawną zarówno na etapie doradztwa, jak i reprezentacji procesowej.
+				</p>
+				<p>
+					W swojej praktyce zawodowej szczególną wagę przywiązuje do wnikliwej analizy materiału dowodowego, precyzyjnej argumentacji prawnej oraz opracowywania indywidualnych strategii procesowych. Łączy wiedzę prawniczą z analitycznym podejściem do powierzonych spraw, konsekwencją w działaniu oraz dbałością o ochronę interesów klienta.
+				</p>
+			</TeamMember>
+
+			<hr class="mx-auto my-12 w-20 border-brand-gold md:my-16" />
+
+			<TeamMember id="klaudiusz-gamza" name="Klaudiusz Gamza" role="Aplikant Adwokacki">
+				<div slot="portrait" class="gold-frame">
+					<div class="aspect-square overflow-hidden rounded-full bg-[#fdfdfd]">
+						<img
+							src="/images/klaudiusz-gamza.webp"
+							width="1024"
+							height="1024"
+							loading="lazy"
+							alt="Aplikant adwokacki Klaudiusz Gamza"
+						/>
 					</div>
 				</div>
-			</div>
+				<p>
+					Absolwent jednolitych studiów magisterskich na kierunku prawo na Wydziale Nauk Społecznych i Humanistycznych Akademii Humanitas. Aplikant adwokacki przy Okręgowej Radzie Adwokackiej w Katowicach. Słuchacz studiów podyplomowych na kierunku „Prawo Nowych Technologii” w Instytucie Nauk Prawnych Polskiej Akademii Nauk.
+				</p>
+				<p>
+					Z praktyką adwokacką związany już od pierwszego semestru studiów, kiedy rozpoczął pracę w charakterze asystenta prawnego w kancelarii adwokackiej. Doświadczenie zawodowe zdobywał w sprawach z zakresu prawa karnego, rodzinnego, cywilnego, gospodarczego oraz prawa pracy, uczestnicząc w obsłudze prawnej klientów indywidualnych i przedsiębiorców.
+				</p>
+				<p>
+					W 2026 roku uzyskał pozytywny wynik egzaminu wstępnego na aplikację adwokacką, zdobywając 130 punktów. Systematycznie rozwija swoje kompetencje zawodowe, uczestnicząc w konferencjach naukowych oraz poszerzając wiedzę prawniczą.
+				</p>
+				<p>
+					Istotnym elementem jego doświadczenia zawodowego jest wieloletnia praca w charakterze operatora numeru alarmowego 112, która pozwoliła mu rozwinąć umiejętność działania pod presją czasu, analitycznej oceny sytuacji, podejmowania decyzji w warunkach wysokiej odpowiedzialności oraz skutecznej komunikacji w sytuacjach kryzysowych.
+				</p>
+				<p>
+					W pracy zawodowej szczególną wagę przywiązuje do rzetelnej analizy prawnej, precyzji argumentacji, terminowości oraz indywidualnego podejścia do powierzonych spraw.
+				</p>
+			</TeamMember>
 		</section>
 
 		<!-- Values -->
@@ -117,3 +142,20 @@ import { Shield, Award, Users } from 'lucide-react';
 
 	<Footer client:load />
 </Layout>
+
+<style>
+	/* Match the gold rim and outer margin built into Barbara's portrait. */
+	.gold-frame {
+		margin: 3%;
+		padding: 1.1%;
+		border-radius: 50%;
+		background: conic-gradient(
+			#805416, #fff4ac 12%, #906114 23%, #f6dd82 32%, #6f430a 45%,
+			#ffef9f 55%, #a3741c 68%, #fff3ad 79%, #976514 91%, #805416
+		);
+		box-shadow: inset 0 0 0 1px #b58b3e;
+	}
+	.gold-frame img {
+		transform: translateY(7%) scale(.94);
+	}
+</style>
