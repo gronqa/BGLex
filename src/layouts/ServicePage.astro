@@ -2,7 +2,7 @@
 import Layout from './Layout.astro';
 import Header from '../components/Header';
 import Footer from '../components/Footer';
-import { firm } from '../data/firm';
+import { firm, portrait } from '../data/firm';
 import type { socialCards } from '../data/socialCards';
 import {
   ArrowRight, Check, ChevronRight, ClipboardList, Files, House, Mail, MapPin, MessageCircleQuestion,
@@ -161,7 +161,13 @@ const sections = [
     <section class="contact block-space" id="kontakt">
       <div class="frame">
         <a href="/o-kancelarii/" class="portrait">
-          <img src="/babka.png" width="1122" height="1402" loading="lazy" alt="Poznaj adwokat Barbarę Babkę" />
+          <img
+            src={portrait.src}
+            width={portrait.width}
+            height={portrait.height}
+            loading="lazy"
+            alt="Poznaj adwokat Barbarę Babkę"
+          />
         </a>
         <div>
           <p class="kicker">Adwokat Barbara Babka</p>
@@ -281,9 +287,9 @@ const sections = [
   .contact .frame { display: flex; justify-content: center; align-items: center; gap: clamp(3rem, 7vw, 7rem); }
   .contact .frame > div { max-width: 35rem; }
   .contact .service-heading { color: white; margin-bottom: 1.15rem; }
-  .portrait { position: relative; display: block; max-width: 21rem; }
-  .portrait::after { content: ''; position: absolute; inset: .9rem -.9rem -.9rem .9rem; border: 1px solid var(--brand-gold); pointer-events: none; }
-  .portrait img { position: relative; z-index: 1; }
+  .portrait { display: block; width: 36%; max-width: 21rem; border-radius: 50%; }
+  /* Follow the slightly off-centre gold rim, hiding the white margin on green. */
+  .portrait img { clip-path: ellipse(46.3% 46.8% at 49.45% 49.9%); }
   address { font-style: normal; margin-top: 1.7rem; }
   address a { align-items: baseline; gap: .85rem; margin-top: .8rem; width: fit-content; overflow-wrap: anywhere; }
   address :global(svg) { transform: translateY(3px); }
@@ -343,7 +349,7 @@ const sections = [
     .areas > div > :global(svg) { margin-bottom: .95rem; }
     .steps li { gap: 1rem; }
     .contact .frame { flex-direction: column; align-items: start; gap: 2.7rem; }
-    .portrait { width: 60%; max-width: 14rem; }
+    .portrait { width: 60%; max-width: 14rem; align-self: center; }
     .contact .frame > div { max-width: 100%; }
     .service [id] { scroll-margin-top: 85px; }
     .service :global(.service-heading) { margin-bottom: 1.45rem; }

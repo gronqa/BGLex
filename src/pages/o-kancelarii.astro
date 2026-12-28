@@ -2,6 +2,7 @@
 import Layout from '../layouts/Layout.astro';
 import Header from '../components/Header';
 import Footer from '../components/Footer';
+import { portrait } from '../data/firm';
 import { Shield, Award, Users } from 'lucide-react';
 ---
 
@@ -26,9 +27,9 @@ import { Shield, Award, Users } from 'lucide-react';
 
 			<div class="mx-auto grid max-w-6xl items-start gap-6 lg:grid-cols-[2fr_3fr] lg:gap-16">
 				<img
-					src="/images/barbara-babka.webp"
-					width="886"
-					height="886"
+					src={portrait.src}
+					width={portrait.width}
+					height={portrait.height}
 					alt="Adwokat Barbara Babka"
 					class="mx-auto w-full max-w-64 rounded-full md:max-w-xs lg:sticky lg:top-48 lg:max-w-md"
 				/>

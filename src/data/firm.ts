@@ -18,6 +18,12 @@ export const firm = {
   regon: '384043894',
 };
 
+export const portrait = {
+  src: '/images/barbara-babka.webp',
+  width: 886,
+  height: 886,
+};
+
 export const practiceAreaTitles = {
   cywilne: 'Prawo Cywilne',
   rodzinne: 'Prawo Rodzinne',

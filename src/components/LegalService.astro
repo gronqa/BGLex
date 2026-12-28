@@ -1,5 +1,5 @@
 ---
-import { firm, practiceAreaTitles } from '../data/firm';
+import { firm, portrait, practiceAreaTitles } from '../data/firm';
 
 interface Props {
   service?: { name: string; label: string; description: string; url: string };
@@ -14,7 +14,7 @@ const legalService = {
   name: firm.name,
   description: firm.description,
   url: home.href,
-  image: new URL('/babka.png', home).href,
+  image: new URL(portrait.src, home).href,
   logo: new URL('/fav.png', home).href,
   telephone: firm.phones.map(({ telephone }) => telephone),
   email: firm.email,
