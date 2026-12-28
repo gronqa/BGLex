@@ -1,6 +1,6 @@
 import React from 'react';
 import Logo from './Logo';
-import { firm } from '../data/firm';
+import { branch, firm, offices } from '../data/firm';
 import { Phone, Mail, MapPin } from 'lucide-react';
 
 const Footer = () => {
@@ -9,7 +9,7 @@ const Footer = () => {
   return (
     <footer className="bg-brand-dark text-white pt-16 pb-8 border-t border-brand-gold/20">
       <div className="container mx-auto px-4 lg:px-8">
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-12 mb-12">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-[minmax(13rem,1fr)_minmax(9.25rem,.65fr)_minmax(17rem,1fr)_1fr] gap-12 mb-12">
           {/* Logo & About */}
           <div className="sm:col-span-2 lg:col-span-1 flex flex-col items-center lg:items-start">
             <Logo />
@@ -24,6 +24,7 @@ const Footer = () => {
             <ul className="space-y-4">
               {[
                 { name: 'O Kancelarii', href: '/o-kancelarii/' },
+                { name: 'Adwokat w Żorach', href: branch.path },
                 { name: 'Specjalizacje', href: '/#specjalizacje' },
                 { name: 'Zasady współpracy', href: '/zasady-wspolpracy/' },
                 { name: 'Blog', href: '/blog/' }
@@ -44,7 +45,7 @@ const Footer = () => {
           {/* Contact Details */}
           <div className="flex flex-col items-center sm:items-start text-center sm:text-left">
             <h4 className="text-brand-gold uppercase text-sm tracking-[0.2em] mb-6 font-bold">Kontakt</h4>
-            <ul className="space-y-4 text-sm text-gray-300">
+            <ul className="space-y-4 text-sm text-gray-300 max-w-full">
               <li className="flex flex-col sm:flex-row items-center sm:items-start gap-1 sm:gap-3 group">
                 <Phone size={18} className="text-brand-gold shrink-0 mt-0.5" />
                 <div className="flex flex-col gap-3 sm:gap-2">
@@ -55,26 +56,27 @@ const Footer = () => {
               </li>
               <li className="flex flex-col sm:flex-row items-center sm:items-start gap-1 sm:gap-3 group max-w-[280px] sm:max-w-none">
                 <Mail size={18} className="text-brand-gold shrink-0 mt-0.5" />
-                <a href={`mailto:${firm.email}`} className="hover:text-brand-gold transition-colors break-words">{firm.email}</a>
+                <a href={`mailto:${firm.email}`} className="hover:text-brand-gold transition-colors [overflow-wrap:anywhere]">{firm.email}</a>
               </li>
-              <li className="flex flex-col sm:flex-row items-center sm:items-start gap-2 sm:gap-3">
-                <MapPin size={18} className="text-brand-gold shrink-0 mt-0.5" />
-                <div>
-                  <a 
-                    href={firm.map}
+              {offices.map(({ address, map, label }) => (
+                <li key={map} className="flex flex-col sm:flex-row items-center sm:items-start gap-2 sm:gap-3">
+                  <MapPin size={18} className="text-brand-gold shrink-0 mt-0.5" />
+                  <a
+                    href={map}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="hover:text-brand-gold transition-colors"
                   >
-                    {firm.address.streetAddress}<br />{firm.address.postalCode} {firm.address.addressLocality}
+                    {label && <span className="block text-white text-balance mb-1">{label}</span>}
+                    {address.streetAddress}<br />{address.postalCode} {address.addressLocality}
                   </a>
-                  <div className="mt-2 pt-2 border-t border-brand-gold/10 text-[10px] text-gray-400">
-                    <p>NIP: {firm.nip}</p>
-                    <p>REGON: {firm.regon}</p>
-                  </div>
-                </div>
-              </li>
+                </li>
+              ))}
             </ul>
+            <div className="mt-2 pt-2 sm:ml-[30px] w-44 border-t border-brand-gold/10 text-[10px] leading-5 text-gray-400">
+              <p>NIP: {firm.nip}</p>
+              <p>REGON: {firm.regon}</p>
+            </div>
           </div>
 
           {/* Social & Law */}

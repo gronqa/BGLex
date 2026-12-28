@@ -1,6 +1,6 @@
 export const firm = {
   name: 'Kancelaria Adwokacka Adwokat Barbara Babka',
-  description: 'Kancelaria w Katowicach pomaga w sprawach o rozwód i dozór elektroniczny (SDE) oraz w dochodzeniu odszkodowań z OC i zadośćuczynienia za błędy medyczne.',
+  description: 'Adwokat Barbara Babka w Katowicach i Żorach. Rozwody, prawo rodzinne i karne, dozór elektroniczny (SDE) oraz odszkodowania z OC i za błędy medyczne.',
   phones: ['+48 790 772 130', '+48 507 771 073'].map(display => ({
     display,
     telephone: display.replaceAll(' ', ''),
@@ -17,6 +17,28 @@ export const firm = {
   nip: '6511639806',
   regon: '384043894',
 };
+
+const branchAddress = {
+  streetAddress: 'Al. Jana Pawła II 4',
+  postalCode: '44-240',
+  addressLocality: 'Żory',
+  addressRegion: 'śląskie',
+  addressCountry: 'PL',
+};
+
+export const branch = {
+  label: 'Filia Kancelarii Adwokackiej w Żorach',
+  path: '/adwokat-zory/',
+  address: branchAddress,
+  map: 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(
+    `${branchAddress.streetAddress}, ${branchAddress.postalCode} ${branchAddress.addressLocality}, Polska`
+  ),
+};
+
+export const offices = [
+  { address: firm.address, map: firm.map, label: '' },
+  branch,
+];
 
 export const portrait = {
   src: '/images/barbara-babka.webp',

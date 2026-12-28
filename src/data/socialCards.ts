@@ -1,6 +1,7 @@
 // The keys match the 1200 × 630 PNG files in public/og.
 export const socialCards = {
-  kancelaria: 'Kancelaria adwokacka Barbara Babka w Katowicach',
+  kancelaria: 'Kancelaria adwokacka Barbara Babka w Katowicach i Żorach',
+  'adwokat-zory': 'Adwokat Barbara Babka – filia kancelarii w Żorach',
   'o-kancelarii': 'O kancelarii',
   'zasady-wspolpracy': 'Zasady współpracy',
   'polityka-prywatnosci': 'Polityka prywatności',

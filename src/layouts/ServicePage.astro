@@ -2,7 +2,7 @@
 import Layout from './Layout.astro';
 import Header from '../components/Header';
 import Footer from '../components/Footer';
-import { firm, portrait } from '../data/firm';
+import { firm, offices, portrait } from '../data/firm';
 import type { socialCards } from '../data/socialCards';
 import {
   ArrowRight, Check, ChevronRight, ClipboardList, Files, House, Mail, MapPin, MessageCircleQuestion,
@@ -178,10 +178,16 @@ const sections = [
               <a class="phone" href={`tel:${telephone}`}><Phone size={21} aria-hidden="true" />{display}</a>
             ))}
             <a href={`mailto:${firm.email}`}><Mail size={20} aria-hidden="true" />{firm.email}</a>
-            <a href={firm.map} target="_blank" rel="noopener noreferrer">
-              <MapPin size={20} aria-hidden="true" />
-              <span>{firm.address.streetAddress}, {firm.address.postalCode}&nbsp;{firm.address.addressLocality}<br/><u>Otwórz w Mapach Google</u></span>
-            </a>
+            {offices.map(({ address, map, label }) => (
+              <a href={map} target="_blank" rel="noopener noreferrer">
+                <MapPin size={20} aria-hidden="true" />
+                <span>
+                  {label && <span class="block text-balance">{label}</span>}
+                  {address.streetAddress}, <span class="whitespace-nowrap">{address.postalCode} {address.addressLocality}</span><br/>
+                  <u>Otwórz w Mapach Google</u>
+                </span>
+              </a>
+            ))}
           </address>
         </div>
       </div>
@@ -357,6 +363,7 @@ const sections = [
     address a { font-size: 1rem; }
   }
   @media (max-width: 389px) {
+    address a[href^="mailto:"] { font-size: .9375rem; }
     .crumbs { gap: .35rem; }
     .crumbs a:first-child { padding-block: .35rem; }
     .actions { flex-direction: column; align-items: start; }

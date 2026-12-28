@@ -1,0 +1,89 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Header from '../components/Header';
+import Footer from '../components/Footer';
+import { branch, firm, portrait } from '../data/firm';
+import { ArrowRight, ArrowUpRight, Mail, MapPin, Phone } from 'lucide-react';
+
+const { streetAddress, postalCode, addressLocality } = branch.address;
+---
+
+<Layout
+  title="Adwokat Żory – filia kancelarii | Barbara Babka"
+  description={`Adwokat Barbara Babka przyjmuje w Żorach. Adres filii to ${streetAddress}, ${postalCode} ${addressLocality}. Sprawdź dojazd i umów spotkanie telefonicznie lub mailowo.`}
+  socialCard="adwokat-zory"
+>
+  <Header client:load compact contactHref="#kontakt" />
+  <main>
+    <section id="filia" class="bg-brand-dark pt-16 md:pt-24 text-white">
+      <div class="w-[88%] max-w-6xl mx-auto flex items-center justify-between gap-10 py-12 lg:py-20">
+        <div class="min-w-0">
+          <p class="flex items-center gap-4 text-[#e6bb80] uppercase text-xs font-bold tracking-[0.2em]">
+            <span class="w-10 h-px bg-brand-gold shrink-0"></span>Filia kancelarii adwokackiej
+          </p>
+          <h1 class="text-[clamp(2.1rem,5.4vw,4.75rem)] tracking-tight leading-tight mt-5 mb-7">
+            Adwokat <em class="text-[#e6bb80]">w Żorach</em>
+          </h1>
+          <address class="not-italic">
+            <a href={branch.map} target="_blank" rel="noopener noreferrer" class="group flex items-start gap-4 w-fit">
+              <MapPin className="text-[#e6bb80] shrink-0 mt-1" size={24} aria-hidden="true" />
+              <span class="text-xl md:text-2xl">
+                {streetAddress}<br />{postalCode} {addressLocality}
+                <span class="flex items-center gap-2 text-[#e6bb80] mt-2 text-base group-hover:underline underline-offset-4">
+                  Otwórz w Mapach Google <ArrowUpRight size={17} aria-hidden="true" />
+                </span>
+              </span>
+            </a>
+          </address>
+          <div id="kontakt" class="mt-8 pt-7 border-t border-brand-gold/40 scroll-mt-24">
+            <h2 class="text-xl text-balance mb-4">Umów spotkanie z adwokat Barbarą Babką</h2>
+            <address class="flex flex-wrap gap-x-7 gap-y-3 not-italic">
+              {firm.phones.map(({ display, telephone }) => (
+                <a class="flex items-center gap-3 text-xl hover:underline underline-offset-4" href={`tel:${telephone}`}>
+                  <Phone className="text-[#e6bb80]" size={19} aria-hidden="true" />{display}
+                </a>
+              ))}
+              <a class="flex w-full items-center gap-3 text-lg max-[374px]:text-[15px] [overflow-wrap:anywhere] hover:underline underline-offset-4" href={`mailto:${firm.email}`}>
+                <Mail className="text-[#e6bb80] shrink-0" size={19} aria-hidden="true" />{firm.email}
+              </a>
+            </address>
+          </div>
+        </div>
+        <a href="/o-kancelarii/" class="hidden md:block shrink-0 w-1/3 max-w-sm">
+          <img
+            src={portrait.src}
+            width={portrait.width}
+            height={portrait.height}
+            alt="Poznaj adwokat Barbarę Babkę"
+            class="[clip-path:ellipse(46.3%_46.8%_at_49.45%_49.9%)]"
+          />
+        </a>
+      </div>
+    </section>
+    <section class="w-[88%] max-w-6xl mx-auto grid md:grid-cols-2 gap-10 lg:gap-24 py-14 lg:py-20 text-lg text-gray-700 leading-relaxed">
+      <div class="flex flex-col">
+        <h2 class="text-3xl text-balance text-brand-dark mb-4">W jakich sprawach pomagamy?</h2>
+        <p class="grow">
+          W Żorach możesz skonsultować sprawę rozwodu, alimentów lub kontaktów z dzieckiem.
+          Kancelaria prowadzi też sprawy karne, w tym o dozór elektroniczny,
+          oraz pomaga dochodzić odszkodowań po wypadkach i za błędy medyczne.
+        </p>
+        <a class="inline-flex w-fit items-center gap-2 mt-5 text-brand-dark underline decoration-brand-gold underline-offset-4 hover:decoration-current" href="/#specjalizacje">
+          Specjalizacje kancelarii <ArrowRight size={17} aria-hidden="true" />
+        </a>
+      </div>
+      <div class="flex flex-col">
+        <h2 class="text-3xl text-balance text-brand-dark mb-4">Przed pierwszą wizytą</h2>
+        <p class="grow">
+          Przy umawianiu spotkania powiedz, że wybierasz filię w Żorach. Jeśli masz już pismo z sądu,
+          podaj datę jego odbioru i zabierz je na konsultację. Warto też spisać najważniejsze daty
+          i pytania, które chcesz omówić z adwokatem.
+        </p>
+        <a class="inline-flex w-fit items-center gap-2 mt-5 text-brand-dark underline decoration-brand-gold underline-offset-4 hover:decoration-current" href="/blog/przygotowanie-do-wizyty-u-adwokata/">
+          Jak przygotować się do wizyty? <ArrowRight className="shrink-0" size={17} aria-hidden="true" />
+        </a>
+      </div>
+    </section>
+  </main>
+  <Footer />
+</Layout>

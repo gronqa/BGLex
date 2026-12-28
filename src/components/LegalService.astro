@@ -1,5 +1,5 @@
 ---
-import { firm, portrait, practiceAreaTitles } from '../data/firm';
+import { branch, firm, offices, portrait, practiceAreaTitles } from '../data/firm';
 
 interface Props {
   service?: { name: string; label: string; description: string; url: string };
@@ -7,21 +7,35 @@ interface Props {
 
 const { service } = Astro.props;
 const home = new URL('/', Astro.site);
-const legalService = {
-  '@context': 'https://schema.org',
+const branchUrl = new URL(branch.path, home);
+const contact = {
   '@type': 'LegalService',
-  '@id': new URL('#kancelaria', home).href,
-  name: firm.name,
-  description: firm.description,
-  url: home.href,
   image: new URL(portrait.src, home).href,
   logo: new URL('/fav.png', home).href,
   telephone: firm.phones.map(({ telephone }) => telephone),
   email: firm.email,
   taxID: firm.nip,
+};
+const legalService = {
+  '@context': 'https://schema.org',
+  ...contact,
+  '@id': new URL('#kancelaria', home).href,
+  name: firm.name,
+  description: firm.description,
+  url: home.href,
   address: { '@type': 'PostalAddress', ...firm.address },
   hasMap: firm.map,
-  areaServed: { '@type': 'City', name: firm.address.addressLocality },
+  areaServed: offices.map(({ address }) => ({ '@type': 'City', name: address.addressLocality })),
+  department: {
+    ...contact,
+    '@id': new URL('#filia', branchUrl).href,
+    name: `${firm.name} – filia w Żorach`,
+    url: branchUrl.href,
+    mainEntityOfPage: branchUrl.href,
+    address: { '@type': 'PostalAddress', ...branch.address },
+    hasMap: branch.map,
+    areaServed: { '@type': 'City', name: branch.address.addressLocality },
+  },
   hasOfferCatalog: {
     '@type': 'OfferCatalog',
     name: 'Specjalizacje kancelarii',

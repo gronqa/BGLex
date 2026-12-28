@@ -16,8 +16,8 @@ const { title, description, socialCard = 'kancelaria', publishedTime, service } 
 const canonicalPath = Astro.url.pathname.replace(/\/+$/, '') + '/';
 const canonicalUrl = new URL(canonicalPath, Astro.site);
 const imageUrl = new URL(`/og/${socialCard}.png`, Astro.site);
-const imageAlt = socialCard === 'kancelaria'
-	? socialCards.kancelaria
+const imageAlt = socialCard === 'kancelaria' || socialCard === 'adwokat-zory'
+	? socialCards[socialCard]
 	: `${socialCards[socialCard]} – adwokat Barbara Babka, ${firm.address.addressLocality}`;
 ---
 
