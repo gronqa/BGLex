@@ -1,0 +1,104 @@
+---
+import ServicePage from '../layouts/ServicePage.astro';
+import { ShieldCheck, MessagesSquare, Scale } from 'lucide-react';
+
+const scope = [
+  {
+    icon: ShieldCheck,
+    title: 'Zatrzymanie i zarzuty',
+    text: 'Jeśli zatrzymano bliską Ci osobę, zacznijmy od ustalenia, gdzie i kiedy to nastąpiło. Omówię możliwości kontaktu z obrońcą i zaskarżenia zatrzymania.',
+  },
+  {
+    icon: MessagesSquare,
+    title: 'Pomoc pokrzywdzonym',
+    text: 'Pomogę opisać zdarzenie, przygotować zawiadomienie o podejrzeniu popełnienia przestępstwa i wskazać dowody. Mogę reprezentować Cię w toku postępowania.',
+  },
+  {
+    icon: Scale,
+    title: 'Obrona przed sądem',
+    text: 'Przeanalizuję akt oskarżenia i przygotuję Cię do rozprawy. Po wyroku omówimy możliwości jego zaskarżenia lub kwestie związane z wykonaniem kary.',
+    link: { href: '/dozor-elektroniczny-katowice/', label: 'Dozór elektroniczny (SDE)' },
+  },
+];
+
+const steps = [
+  {
+    title: 'Treść wezwania i terminy',
+    text: 'Sprawdzimy, który organ prowadzi sprawę, w jakim charakterze masz się stawić i kiedy. Jeśli biegnie termin na reakcję, ustalimy, co trzeba zrobić najpierw.',
+  },
+  {
+    title: 'Przygotowanie do przesłuchania',
+    text: 'Uporządkujemy chronologię zdarzeń. Omówię Twoje prawa i obowiązki, a także to, jak może przebiegać przesłuchanie w Twojej roli procesowej.',
+  },
+  {
+    title: 'Dowody i dalsze decyzje',
+    text: 'Wskażemy, co mogą potwierdzić dokumenty, nagrania i świadkowie. Gdy otrzymasz decyzję prokuratury lub orzeczenie sądu, wyjaśnię jego skutki i sprawdzę możliwości odwołania.',
+  },
+];
+
+const documents = [
+  'Wezwanie lub inne pismo z sygnaturą sprawy, terminem i nazwą jednostki',
+  'Daty odbioru pism oraz dołączone do nich pouczenia',
+  'Krótką chronologię zdarzeń i informacje o osobach, które mogą je potwierdzić',
+  'Otrzymane protokoły, postanowienia, akt oskarżenia lub wyrok, jeśli już je masz',
+];
+
+const questions = [
+  {
+    question: 'Co odczytać z wezwania przed telefonem do kancelarii?',
+    answer: 'Przygotuj nazwę jednostki, sygnaturę, miejsce i godzinę przesłuchania. Sprawdź też, czy wezwanie dotyczy Cię jako świadka, czy jako podejrzanego. Jeśli masz wątpliwości, przeczytamy pismo razem.',
+  },
+  {
+    question: 'Czy zatrzymany może porozmawiać z adwokatem?',
+    answer: 'Tak. Na żądanie zatrzymanego trzeba niezwłocznie umożliwić mu kontakt i bezpośrednią rozmowę z adwokatem lub radcą prawnym. W wyjątkowych okolicznościach zatrzymujący może zastrzec swoją obecność przy rozmowie.',
+    source: { href: 'https://eli.gov.pl/eli/DU/2026/490/ogl', label: 'Kodeks postępowania karnego, art. 245 § 1' },
+  },
+  {
+    question: 'Czy podejrzany musi odpowiadać na każde pytanie?',
+    answer: 'Podejrzany może odmówić składania wyjaśnień albo odpowiedzi na poszczególne pytania, bez podawania powodu. Jeśli wezwanie dotyczy przesłuchania w charakterze świadka, obowiązują inne zasady.',
+    source: { href: 'https://eli.gov.pl/eli/DU/2026/490/ogl', label: 'Kodeks postępowania karnego, art. 71 § 3 i 175 § 1' },
+  },
+  {
+    question: 'Czy obrońca może być przy przesłuchaniu podejrzanego?',
+    answer: 'Tak. Podejrzany może zażądać udziału ustanowionego obrońcy. Jeśli obrońca się nie stawi, przesłuchanie może się odbyć, dlatego warto wcześniej uzgodnić z nim termin.',
+    source: { href: 'https://eli.gov.pl/eli/DU/2026/490/ogl', label: 'Kodeks postępowania karnego, art. 301' },
+  },
+  {
+    question: 'Czy adwokat może reprezentować osobę pokrzywdzoną?',
+    answer: 'Tak. W postępowaniu przygotowawczym pokrzywdzony jest stroną i może ustanowić pełnomocnika. Na spotkaniu omówimy, jakie wnioski warto złożyć i co będzie potrzebne, jeśli sprawa trafi do sądu.',
+    source: { href: 'https://eli.gov.pl/eli/DU/2026/490/ogl', label: 'Kodeks postępowania karnego, art. 87 i 300 § 2' },
+  },
+];
+---
+
+<ServicePage
+  title="Adwokat karny w Katowicach – prawo karne | Barbara Babka"
+  description="Adwokat Barbara Babka w Katowicach prowadzi obronę w sprawach karnych i reprezentuje pokrzywdzonych. Sprawdź, co przygotować przed przesłuchaniem."
+  label="Prawo karne"
+  category="Obrona i pomoc pokrzywdzonym"
+  heading="Prawo karne"
+  socialCard="prawo-karne-katowice"
+  image="/images/prawo-karne-katowice.webp"
+  intro="Masz wezwanie na przesłuchanie lub chcesz zgłosić przestępstwo? Omówię Twoje prawa i pomogę Ci przygotować się do rozmowy z policją lub prokuratorem."
+  processHeading="Jak przebiega pomoc w sprawie karnej?"
+  {scope}
+  {steps}
+  {documents}
+  {questions}
+>
+  <Fragment slot="costs">
+    <h2 class="service-heading">Ile kosztuje pomoc adwokata w sprawie karnej?</h2>
+    <p>
+      Koszt zależy od <strong>etapu sprawy i zakresu pomocy</strong>. Osobno możemy ustalić wynagrodzenie za konsultację przed przesłuchaniem, udział w konkretnej czynności lub prowadzenie sprawy.
+    </p>
+    <p>
+      Przed podjęciem obrony omówimy objętość akt, miejsca planowanych czynności i przewidywaną liczbę rozpraw. Ustalimy też, czy wycena obejmuje postępowanie odwoławcze.
+    </p>
+    <a class="service-link" href="/zasady-wspolpracy/">Zasady współpracy z kancelarią</a>
+  </Fragment>
+  <Fragment slot="bio">
+    Bronię osób podejrzanych i oskarżonych, reprezentuję też pokrzywdzonych.
+    Przy pierwszym kontakcie podaj proszę najbliższy termin w sprawie.
+    Konsultacje prowadzę w Katowicach i online.
+  </Fragment>
+</ServicePage>

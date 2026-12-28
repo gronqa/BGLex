@@ -1,0 +1,105 @@
+---
+import ServicePage from '../layouts/ServicePage.astro';
+import { ReceiptText, HandHeart, ChartNoAxesCombined } from 'lucide-react';
+
+const scope = [
+  {
+    icon: ReceiptText,
+    title: 'Straty i wydatki',
+    text: 'Sprawdzimy rachunki za leczenie, rehabilitację i dojazdy. Ustalimy też, jak wykazać dochód utracony w czasie niezdolności do pracy.',
+    link: { href: '/szkody-oc-katowice/', label: 'Szkody z OC sprawcy' },
+  },
+  {
+    icon: HandHeart,
+    title: 'Zadośćuczynienie',
+    text: 'Porozmawiamy o bólu, długości leczenia i trudnościach w codziennym życiu. Pomogę opisać skutki urazu, których nie widać na rachunkach.',
+    link: { href: '/prawo-medyczne-katowice/', label: 'Skutki błędu medycznego' },
+  },
+  {
+    icon: ChartNoAxesCombined,
+    title: 'Renta po wypadku',
+    text: 'Jeżeli potrzebujesz stałej pomocy albo możesz pracować w mniejszym wymiarze, sprawdzimy podstawy do żądania renty i oszacujemy miesięczne potrzeby.',
+  },
+];
+
+const steps = [
+  {
+    title: 'Ustalenie odpowiedzialności',
+    text: 'Odtworzymy przebieg zdarzenia i sprawdzimy, do kogo skierować żądanie zapłaty. Przyjrzymy się zdjęciom, dokumentom i relacjom świadków.',
+  },
+  {
+    title: 'Wyliczenie roszczeń',
+    text: 'Zestawimy jednorazowe wydatki, stałe koszty oraz różnice w zarobkach. Osobno opiszemy wpływ urazu na Twoje zdrowie, relacje z bliskimi i codzienne zajęcia.',
+  },
+  {
+    title: 'Żądanie zapłaty i negocjacje',
+    text: 'Przygotuję pismo z uzasadnieniem kwot i dokumentami. Jeśli otrzymasz propozycję ugody, sprawdzimy, co obejmuje. W razie sporu omówimy koszty i ryzyko skierowania sprawy do sądu.',
+  },
+];
+
+const documents = [
+  'Opis zdarzenia, zdjęcia oraz dane świadków, jeśli są dostępne',
+  'Dokumentację leczenia i rehabilitacji wraz z zaleceniami na przyszłość',
+  'Rachunki za poniesione wydatki i dokumenty o zarobkach przed zdarzeniem i po nim',
+  'Korespondencję z ubezpieczycielem, informacje o wypłatach oraz projekty ugód',
+];
+
+const questions = [
+  {
+    question: 'Czym różni się odszkodowanie od zadośćuczynienia?',
+    answer: 'Odszkodowanie dotyczy strat majątkowych, np. kosztów leczenia po urazie. Zadośćuczynienie ma wynagrodzić doznaną krzywdę, w tym ból i cierpienie psychiczne. W jednej sprawie można dochodzić obu świadczeń, jeśli są ku temu podstawy.',
+    source: { href: 'https://eli.gov.pl/eli/DU/2026/795', label: 'Kodeks cywilny, art. 444 i 445' },
+  },
+  {
+    question: 'Czy mogę dochodzić utraconych zarobków?',
+    answer: 'Tak, jeśli wykażesz, że w wyniku zdarzenia nie udało Ci się uzyskać dochodu, który w zwykłym toku spraw byłby osiągalny. Przydadzą się np. wcześniejsze wypłaty, umowy lub potwierdzenia odwołanych zleceń.',
+    source: { href: 'https://eli.gov.pl/eli/DU/2026/795', label: 'Kodeks cywilny, art. 361' },
+  },
+  {
+    question: 'Czy mogę żądać pieniędzy na leczenie z góry?',
+    answer: 'W razie uszkodzenia ciała lub rozstroju zdrowia można zażądać od osoby odpowiedzialnej za szkodę wyłożenia środków na potrzebne leczenie. Warto przedstawić zalecenia lekarskie i przewidywane koszty.',
+    source: { href: 'https://eli.gov.pl/eli/DU/2026/795', label: 'Kodeks cywilny, art. 444 § 1' },
+  },
+  {
+    question: 'Kiedy można domagać się renty po wypadku?',
+    answer: 'Podstawą może być m.in. częściowa lub całkowita utrata zdolności do pracy zarobkowej albo zwiększenie potrzeb w następstwie urazu. Przykładem są regularne wydatki na rehabilitację czy opiekę.',
+    source: { href: 'https://eli.gov.pl/eli/DU/2026/795', label: 'Kodeks cywilny, art. 444 § 2' },
+  },
+  {
+    question: 'Jak przygotować się do rozmowy o zadośćuczynieniu?',
+    answer: 'Opisz zwykły dzień przed wypadkiem i teraz. Zapisz, przy jakich czynnościach potrzebujesz pomocy, z jakich zajęć trzeba było zrezygnować i jak długo trwały dolegliwości.',
+  },
+];
+---
+
+<ServicePage
+  title="Odszkodowania i zadośćuczynienie w Katowicach | Barbara Babka"
+  description="Adwokat Barbara Babka w Katowicach pomaga dochodzić odszkodowania, zadośćuczynienia i renty po wypadku. Sprawdź, jak udokumentować wydatki i utracone dochody."
+  label="Odszkodowania"
+  category="Zadośćuczynienie i renta"
+  heading="Odszkodowania"
+  socialCard="odszkodowania-katowice"
+  image="/images/odszkodowania-katowice.webp"
+  intro="Po wypadku płacisz za leczenie, a powrót do pracy się opóźnia? Pomogę Ci policzyć straty i opisać, jak uraz wpłynął na Twoje życie."
+  processHeading="Jak dochodzić odszkodowania?"
+  {scope}
+  {steps}
+  {documents}
+  {questions}
+>
+  <Fragment slot="costs">
+    <h2 class="service-heading">Jakie są koszty dochodzenia roszczeń?</h2>
+    <p>
+      Koszt przygotowania wezwania do zapłaty zależy m.in. od liczby roszczeń i dokumentów do sprawdzenia. Przed podjęciem negocjacji ustalimy <strong>zakres pomocy i wynagrodzenie</strong>.
+    </p>
+    <p>
+      Jeśli rozważasz pozew, oszacujemy opłatę sądową, która co do zasady zależy od wartości przedmiotu sporu. Uwzględnimy też możliwe wydatki na opinie biegłych.
+    </p>
+    <a class="service-link" href="https://eli.gov.pl/eli/DU/2025/1228/ogl">Opłaty w sprawach majątkowych, art. 13</a>
+    <a class="service-link" href="/zasady-wspolpracy/">Zasady współpracy z kancelarią</a>
+  </Fragment>
+  <Fragment slot="bio">
+    Pomagam osobom poszkodowanym ustalić, o jakie świadczenia mogą się ubiegać.
+    Na spotkaniu w Katowicach lub online możemy zacząć od jednego dokumentu, na przykład decyzji ubezpieczyciela.
+  </Fragment>
+</ServicePage>

@@ -1,0 +1,104 @@
+---
+import ServicePage from '../layouts/ServicePage.astro';
+import { FileSearch, House, Clock3 } from 'lucide-react';
+
+const scope = [
+  {
+    icon: FileSearch,
+    title: 'Analiza wyroku',
+    text: 'Sprawdzę wymiar kary, ile czasu pozostało do jej odbycia i czy inne wyroki wpływają na możliwość uzyskania zgody na dozór.',
+    link: { href: '/prawo-karne-katowice/', label: 'Pomoc w sprawach karnych' },
+  },
+  {
+    icon: House,
+    title: 'Miejsce odbywania kary',
+    text: 'Omówimy, gdzie będziesz mieszkać, kogo trzeba poprosić o pisemną zgodę i jak wygląda sprawdzenie warunków technicznych w mieszkaniu.',
+  },
+  {
+    icon: Clock3,
+    title: 'Harmonogram wyjść',
+    text: 'Rozpiszemy godziny pracy, dojazdy i obowiązki opiekuńcze. Przy pracy zmianowej przygotujemy przykładowy grafik, który pomoże uzasadnić proponowane godziny wyjść.',
+  },
+];
+
+const steps = [
+  {
+    title: 'Ustalenie właściwego trybu',
+    text: 'Sprawdzimy, czy sprawa powinna trafić do sądu penitencjarnego, czy do komisji penitencjarnej. Jeśli masz już wezwanie do zakładu karnego, zaczniemy od podanej w nim daty.',
+  },
+  {
+    title: 'Wniosek i załączniki',
+    text: 'W uzasadnieniu opiszemy, jak zamierzasz wykonywać obowiązki podczas dozoru. Dołączymy potrzebne zgody domowników i dokumenty potwierdzające m.in. godziny zatrudnienia.',
+  },
+  {
+    title: 'Rozpoznanie wniosku',
+    text: 'Omówimy, jakie pytania mogą dotyczyć Twojej sytuacji domowej i zawodowej. Po decyzji wyjaśnię zasady odbywania kary albo sprawdzę, co można zrobić w razie odmowy.',
+  },
+];
+
+const documents = [
+  'Wyrok lub wyroki z sygnaturami spraw i informację o dotychczas odbytych karach',
+  'Wezwanie do stawienia się w zakładzie karnym, jeśli już je doręczono',
+  'Adres planowanego dozoru oraz informacje o pełnoletnich domownikach i ich zgodach',
+  'Grafik pracy, czas dojazdów i proponowane godziny wyjść na każdy dzień tygodnia',
+];
+
+const questions = [
+  {
+    question: 'Kto może ubiegać się o dozór elektroniczny?',
+    answer: 'Przy ocenie wniosku liczą się m.in. wymiar kary, czas pozostały do jej odbycia i ewentualne inne wyroki. Trzeba też wskazać stałe miejsce pobytu, w którym da się zainstalować urządzenia. Przed złożeniem wniosku sprawdzę, czy spełniasz warunki i czy dotyczą Cię ustawowe wyłączenia.',
+    source: { href: 'https://eli.gov.pl/eli/DU/2026/1307/ogl', label: 'Kodeks karny wykonawczy, art. 43la' },
+  },
+  {
+    question: 'Czy można złożyć wniosek po rozpoczęciu kary?',
+    answer: 'Tak. Znaczenie ma wtedy również dotychczasowe zachowanie w zakładzie karnym. W części takich spraw zezwolenia udziela komisja penitencjarna.',
+    source: { href: 'https://eli.gov.pl/eli/DU/2026/1307/ogl', label: 'Kodeks karny wykonawczy, art. 43la § 3 i 43lla' },
+  },
+  {
+    question: 'Czy potrzebna jest zgoda wszystkich domowników?',
+    answer: 'Co do zasady potrzebna jest pisemna zgoda każdej pełnoletniej osoby mieszkającej ze skazanym, także na kontrole. Sąd może wyjątkowo zezwolić na dozór pomimo braku zgody, gdy w sposób oczywisty nie będzie to nadmiernym utrudnieniem dla tej osoby i tylko nieznacznie naruszy jej prywatność.',
+    source: { href: 'https://eli.gov.pl/eli/DU/2026/1307/ogl', label: 'Kodeks karny wykonawczy, art. 43h § 3 i 43la § 4' },
+  },
+  {
+    question: 'Czy w czasie dozoru można chodzić do pracy?',
+    answer: 'Tak, jeśli pozwala na to ustalony harmonogram. Sąd lub komisja określa godziny wyjść w poszczególnych dniach. W propozycji warto uwzględnić także czas potrzebny na dojazd i powrót.',
+    source: { href: 'https://eli.gov.pl/eli/DU/2026/1307/ogl', label: 'Kodeks karny wykonawczy, art. 43na' },
+  },
+  {
+    question: 'Czy sam wniosek o SDE wstrzymuje wykonanie kary?',
+    answer: 'Nie. Samo złożenie wniosku do sądu nie zmienia terminu stawienia się w zakładzie karnym. W szczególnie uzasadnionych przypadkach sąd może odrębnie zdecydować o wstrzymaniu wykonania orzeczenia.',
+    source: { href: 'https://eli.gov.pl/eli/DU/2026/1307/ogl', label: 'Kodeks karny wykonawczy, art. 9 § 4' },
+  },
+];
+---
+
+<ServicePage
+  title="Dozór elektroniczny (SDE) w Katowicach – adwokat | Barbara Babka"
+  description="Adwokat Barbara Babka w Katowicach pomaga przygotować wniosek o dozór elektroniczny (SDE). Sprawdź warunki, dokumenty i zasady wyjść do pracy."
+  label="Dozór elektroniczny"
+  category="Prawo karne wykonawcze"
+  heading="Dozór elektroniczny"
+  socialCard="dozor-elektroniczny-katowice"
+  image="/images/dozor-elektroniczny-katowice.webp"
+  intro="Chcesz odbywać karę w domu w systemie dozoru elektronicznego (SDE)? Sprawdzę wyrok i pomogę Ci przygotować wniosek oraz plan wyjść do pracy."
+  processHeading="Jak przygotować wniosek o SDE?"
+  {scope}
+  {steps}
+  {documents}
+  {questions}
+>
+  <Fragment slot="costs">
+    <h2 class="service-heading">Ile kosztuje przygotowanie wniosku o dozór?</h2>
+    <p>
+      Na koszt pomocy wpływa <strong>liczba wyroków do sprawdzenia</strong> i zakres pracy nad wnioskiem. Na początek możemy umówić się na samą analizę tego, czy w Twojej sytuacji warto występować o SDE.
+    </p>
+    <p>
+      Przed dalszymi działaniami ustalimy wynagrodzenie za przygotowanie uzasadnienia i załączników. Omówimy też, czy potrzebujesz reprezentacji na posiedzeniu sądu.
+    </p>
+    <a class="service-link" href="/zasady-wspolpracy/">Zasady współpracy z kancelarią</a>
+  </Fragment>
+  <Fragment slot="bio">
+    Pomagam skazanym i ich rodzinom zrozumieć zasady dozoru elektronicznego.
+    Na spotkaniu w Katowicach lub online przejdziemy przez treść wyroku i wspólnie rozpiszemy plan tygodnia.
+  </Fragment>
+</ServicePage>

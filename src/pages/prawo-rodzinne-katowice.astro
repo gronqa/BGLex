@@ -1,0 +1,106 @@
+---
+import ServicePage from '../layouts/ServicePage.astro';
+import { Wallet, CalendarDays, UsersRound } from 'lucide-react';
+
+const scope = [
+  {
+    icon: Wallet,
+    title: 'Alimenty na dziecko',
+    text: 'Razem policzymy, ile kosztuje utrzymanie dziecka. Pomogę przygotować pozew o alimenty, wniosek o zabezpieczenie lub odpowiedź na żądanie zmiany kwoty.',
+  },
+  {
+    icon: CalendarDays,
+    title: 'Kontakty z dzieckiem',
+    text: 'Ułożymy plan spotkań na zwykłe tygodnie, święta i wakacje. Ustalimy też, kto odbiera dziecko, skąd i o której godzinie je odwozi.',
+  },
+  {
+    icon: UsersRound,
+    title: 'Władza rodzicielska',
+    text: 'Omówimy, jak podejmować ważne decyzje o edukacji, leczeniu i miejscu zamieszkania dziecka. Jeśli planujesz rozwód, uwzględnimy te kwestie w pozwie.',
+    link: { href: '/rozwod-katowice/', label: 'Rozwód w Katowicach' },
+  },
+];
+
+const steps = [
+  {
+    title: 'Plan tygodnia i wydatki',
+    text: 'Opowiesz mi, jak wygląda dzień dziecka i jak dzielicie się obowiązkami. Sprawdzimy, co do tej pory działało i które sprawy trzeba uregulować w pierwszej kolejności.',
+  },
+  {
+    title: 'Propozycja dla drugiego rodzica',
+    text: 'Przygotujemy konkretny harmonogram i zestawienie kosztów. Jeśli jest przestrzeń do rozmowy, pomogę Ci zapisać ustalenia w porozumieniu.',
+  },
+  {
+    title: 'Postępowanie przed sądem',
+    text: 'Jeśli nie uda się dojść do porozumienia, przygotuję odpowiednie pismo. Omówimy dowody i pytania, które mogą paść na rozprawie. Mogę też reprezentować Cię przed sądem.',
+  },
+];
+
+const documents = [
+  'Dotychczasowe wyroki, ugody i pisma z sądu wraz z datami odbioru',
+  'Plan opieki nad dzieckiem i przykłady trudności przy przekazywaniu go drugiemu rodzicowi',
+  'Miesięczne wydatki na dziecko oraz rachunki za szkołę, zajęcia i leczenie',
+  'Informacje o dochodach i obowiązkach zawodowych obojga rodziców',
+];
+
+const questions = [
+  {
+    question: 'Od czego zależy wysokość alimentów na dziecko?',
+    answer: 'Znaczenie mają uzasadnione potrzeby dziecka oraz możliwości zarobkowe i majątkowe rodzica zobowiązanego do płacenia alimentów. Liczy się także osobisty udział każdego z rodziców w opiece i wychowaniu.',
+    source: { href: 'https://eli.gov.pl/eli/DU/2026/236/ogl', label: 'Kodeks rodzinny i opiekuńczy, art. 135' },
+  },
+  {
+    question: 'Czy można zmienić wcześniej ustalone alimenty?',
+    answer: 'Tak, jeśli zmieniły się okoliczności. Przykładem może być rozpoczęcie kosztownej rehabilitacji dziecka. Porównamy obecną sytuację z tą, w której zapadł wyrok lub zawarto umowę.',
+    source: { href: 'https://eli.gov.pl/eli/DU/2026/236/ogl', label: 'Kodeks rodzinny i opiekuńczy, art. 138' },
+  },
+  {
+    question: 'Czy ograniczenie władzy rodzicielskiej oznacza zakaz kontaktów?',
+    answer: 'Samo ograniczenie władzy rodzicielskiej nie odbiera prawa do kontaktów. Sąd może osobno ograniczyć kontakty lub ich zakazać. Warto sprawdzić, co dokładnie wynika z orzeczenia.',
+    source: { href: 'https://eli.gov.pl/eli/DU/2026/236/ogl', label: 'Kodeks rodzinny i opiekuńczy, art. 113 i 113²–113³' },
+  },
+  {
+    question: 'Kto ustala, z kim dziecko spędzi święta?',
+    answer: 'Gdy dziecko mieszka na stałe u jednego rodzica, rodzice wspólnie ustalają kontakty z drugim, kierując się dobrem dziecka i uwzględniając jego rozsądne życzenia. W razie sporu rozstrzyga sąd opiekuńczy.',
+    source: { href: 'https://eli.gov.pl/eli/DU/2026/236/ogl', label: 'Kodeks rodzinny i opiekuńczy, art. 113¹' },
+  },
+  {
+    question: 'Co zrobić, jeśli dotychczasowy plan kontaktów przestał się sprawdzać?',
+    answer: 'Zapisz, które terminy kolidują np. z zajęciami dziecka i jakie rozwiązanie proponujesz. Sąd może zmienić wcześniejsze rozstrzygnięcie o kontaktach, jeśli wymaga tego dobro dziecka.',
+    source: { href: 'https://eli.gov.pl/eli/DU/2026/236/ogl', label: 'Kodeks rodzinny i opiekuńczy, art. 113⁵' },
+  },
+];
+---
+
+<ServicePage
+  title="Prawo rodzinne i alimenty w Katowicach | Barbara Babka"
+  description="Adwokat Barbara Babka w Katowicach pomaga ustalić alimenty, kontakty z dzieckiem i zasady opieki po rozstaniu. Zobacz, co przygotować na spotkanie."
+  label="Prawo rodzinne"
+  category="Alimenty i opieka nad dzieckiem"
+  heading="Prawo rodzinne"
+  socialCard="prawo-rodzinne-katowice"
+  image="/images/prawo-rodzinne-katowice.webp"
+  intro="Kto odbierze dziecko ze szkoły? Jak podzielić wydatki? Pomogę Ci ustalić zasady, które sprawdzą się w codziennym życiu po rozstaniu."
+  processHeading="Jak ustalić zasady opieki i alimenty?"
+  {scope}
+  {steps}
+  {documents}
+  {questions}
+>
+  <Fragment slot="costs">
+    <h2 class="service-heading">Ile kosztuje sprawa rodzinna?</h2>
+    <p>
+      Osoba, która <strong>dochodzi alimentów</strong>, jest ustawowo zwolniona z kosztów sądowych. Przy wniosku dotyczącym kontaktów z dzieckiem obowiązują odrębne zasady.
+    </p>
+    <a class="service-link" href="https://eli.gov.pl/eli/DU/2025/1228/ogl">Zwolnienie z kosztów sądowych, art. 96 ust. 1 pkt 2</a>
+    <p>
+      <strong>Wynagrodzenie za pomoc prawną</strong> ustalimy przed rozpoczęciem współpracy. Możesz powierzyć mi przygotowanie jednego pisma, udział w rozmowach albo prowadzenie całej sprawy.
+    </p>
+    <a class="service-link" href="/zasady-wspolpracy/">Zasady współpracy z kancelarią</a>
+  </Fragment>
+  <Fragment slot="bio">
+    Prowadzę sprawy rodzinne w Katowicach.
+    Na konsultacji zaczniemy od potrzeb dziecka i Twoich pytań o codzienną opiekę.
+    Możemy spotkać się w kancelarii lub porozmawiać online.
+  </Fragment>
+</ServicePage>

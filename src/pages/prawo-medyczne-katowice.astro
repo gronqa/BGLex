@@ -1,0 +1,104 @@
+---
+import ServicePage from '../layouts/ServicePage.astro';
+import { FolderOpen, Stethoscope, HeartPulse } from 'lucide-react';
+
+const scope = [
+  {
+    icon: FolderOpen,
+    title: 'Dokumentacja medyczna',
+    text: 'Ustalimy, z których placówek potrzebujesz dokumentów. Pomogę sformułować wniosek tak, by obejmował także wyniki badań, opisy zabiegów i zalecenia.',
+  },
+  {
+    icon: Stethoscope,
+    title: 'Podejrzenie błędu',
+    text: 'Porównamy daty zgłaszanych objawów, badań i rozpoczęcia leczenia. Wskażę, które wątpliwości wymagają oceny specjalisty z danej dziedziny medycyny.',
+  },
+  {
+    icon: HeartPulse,
+    title: 'Skutki dla pacjenta',
+    text: 'Omówimy dodatkowe leczenie, czas niezdolności do pracy i wpływ zdarzenia na samodzielność. Na tej podstawie ustalimy, jakie roszczenia warto rozważyć.',
+    link: { href: '/odszkodowania-katowice/', label: 'Odszkodowanie i zadośćuczynienie' },
+  },
+];
+
+const steps = [
+  {
+    title: 'Historia leczenia',
+    text: 'Zaczniemy od pierwszej wizyty i przejdziemy przez kolejne etapy diagnostyki oraz leczenia. Zaznaczymy moment, od którego Twój stan zdrowia zaczął budzić niepokój.',
+  },
+  {
+    title: 'Ocena dokumentów',
+    text: 'Sprawdzimy, co wynika z dokumentacji i jakich informacji jeszcze brakuje. Ustalimy, jakie pytania dotyczące postępowania personelu i skutków leczenia skierować do lekarza specjalisty.',
+  },
+  {
+    title: 'Wybór dalszego postępowania',
+    text: 'Porównamy koszty, terminy i skutki dostępnych rozwiązań. W zależności od sytuacji rozważymy wystąpienie do placówki lub ubezpieczyciela, wniosek do Rzecznika Praw Pacjenta albo pozew.',
+  },
+];
+
+const documents = [
+  'Daty wizyt i hospitalizacji, nazwy placówek oraz krótki opis objawów',
+  'Karty informacyjne ze szpitala, opisy zabiegów i formularze zgody',
+  'Wyniki badań, dokumentację dalszego leczenia oraz zalecenia dotyczące rehabilitacji',
+  'Rachunki za leczenie i dojazdy oraz dotychczasowe odpowiedzi placówki lub ubezpieczyciela',
+];
+
+const questions = [
+  {
+    question: 'Jak uzyskać dokumentację ze szpitala lub przychodni?',
+    answer: 'Możesz zwrócić się do placówki, która prowadziła leczenie. Wskaż okres i rodzaj potrzebnych dokumentów. Możesz poprosić m.in. o wgląd, kopię, wydruk lub udostępnienie dokumentacji elektronicznie.',
+    source: { href: 'https://www.gov.pl/web/rpp/prawo-do-dokumentacji-medycznej', label: 'Rzecznik Praw Pacjenta o dokumentacji medycznej' },
+  },
+  {
+    question: 'Czy ktoś bliski może odebrać moją dokumentację?',
+    answer: 'Tak. Możesz upoważnić wskazaną osobę do dostępu do dokumentacji. Warto ustalić z placówką, w jaki sposób zweryfikuje tożsamość tej osoby i zakres upoważnienia.',
+    source: { href: 'https://www.gov.pl/web/rpp/prawo-do-dokumentacji-medycznej', label: 'Rzecznik Praw Pacjenta o dokumentacji medycznej' },
+  },
+  {
+    question: 'Czy warto przyjść na spotkanie, jeśli leczenie jeszcze trwa?',
+    answer: 'Tak. Możemy zacząć od opisania dotychczasowego przebiegu leczenia i sprawdzenia terminów. Kolejne wyniki i informacje o kosztach dołączymy, kiedy będą dostępne.',
+  },
+  {
+    question: 'Czy sam fakt wystąpienia powikłania świadczy o błędzie?',
+    answer: 'Samo powikłanie nie przesądza o odpowiedzialności. Trzeba ustalić, jak przebiegało leczenie, czy postępowanie było prawidłowe i co spowodowało pogorszenie zdrowia. Do oceny tych kwestii często potrzebna jest wiedza medyczna.',
+    source: { href: 'https://eli.gov.pl/eli/DU/2026/795', label: 'Kodeks cywilny, art. 361 i 415' },
+  },
+  {
+    question: 'Kiedy warto sprawdzić możliwość skorzystania z Funduszu Kompensacyjnego?',
+    answer: 'Przede wszystkim wtedy, gdy do zdarzenia doszło w szpitalu podczas leczenia finansowanego ze środków publicznych. To jeden z warunków. Znaczenie mają również data zdarzenia, jego skutki i to, czy można było ich uniknąć.',
+    source: { href: 'https://www.gov.pl/web/rpp/kiedy-i-komu-przysluguje-swiadczenie', label: 'Zasady przyznawania świadczenia z Funduszu' },
+  },
+];
+---
+
+<ServicePage
+  title="Prawo medyczne w Katowicach – błędy medyczne | Barbara Babka"
+  description="Podejrzewasz błąd medyczny? Adwokat Barbara Babka w Katowicach pomaga pacjentom uzyskać dokumentację i ocenić możliwość dochodzenia zadośćuczynienia."
+  label="Prawo medyczne"
+  category="Błędy medyczne i prawa pacjenta"
+  heading="Prawo medyczne"
+  socialCard="prawo-medyczne-katowice"
+  image="/images/prawo-medyczne-katowice.webp"
+  intro="Masz wątpliwości co do przebiegu leczenia? Pomogę Ci uzyskać dokumentację, uporządkować historię wizyt i sprawdzić, jakie działania możesz podjąć."
+  processHeading="Jak wyjaśnić przebieg leczenia?"
+  {scope}
+  {steps}
+  {documents}
+  {questions}
+>
+  <Fragment slot="costs">
+    <h2 class="service-heading">Co wpływa na koszt sprawy medycznej?</h2>
+    <p>
+      Przy wycenie <strong>analizy prawnej</strong> znaczenie mają liczba placówek, okres leczenia i objętość dokumentacji. Na początku ustalimy, które materiały warto przejrzeć w pierwszej kolejności.
+    </p>
+    <p>
+      Osobno omówimy możliwy koszt opinii specjalisty, opłaty związane z wybranym postępowaniem oraz wynagrodzenie za reprezentację. Przed decyzją o kolejnym etapie poznasz szacunkowe koszty.
+    </p>
+    <a class="service-link" href="/zasady-wspolpracy/">Zasady współpracy z kancelarią</a>
+  </Fragment>
+  <Fragment slot="bio">
+    Pomagam pacjentom i ich bliskim w sprawach dotyczących przebiegu leczenia.
+    Na spotkaniu w Katowicach lub online możesz własnymi słowami opisać, co się wydarzyło.
+    Wspólnie ustalimy, o co warto dopytać placówkę.
+  </Fragment>
+</ServicePage>

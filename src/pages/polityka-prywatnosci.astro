@@ -2,9 +2,14 @@
 import Layout from '../layouts/Layout.astro';
 import Header from '../components/Header';
 import Footer from '../components/Footer';
+import { firm } from '../data/firm';
 ---
 
-<Layout title="Polityka Prywatności">
+<Layout
+	socialCard="polityka-prywatnosci"
+	title="Polityka prywatności | Adwokat Barbara Babka, Katowice"
+	description="Sprawdź, kto administruje danymi na stronie kancelarii w Katowicach, jakie masz prawa i jak skontaktować się w sprawie swoich danych osobowych."
+>
 	<Header client:load />
 	
 	<main class="pt-48 pb-24 bg-gray-50">
@@ -14,7 +19,7 @@ import Footer from '../components/Footer';
 			<div class="prose prose-brand max-w-none text-gray-700 font-light leading-relaxed space-y-6">
 				<section>
 					<h2 class="text-xl font-serif text-brand-dark mt-8 mb-4">1. Informacje ogólne</h2>
-					<p>Niniejsza polityka dotyczy Serwisu www, funkcjonującego pod adresem url: <strong>adwokat-babka.pl</strong>. Administratorem serwisu oraz danych osobowych jest <strong>Kancelaria Adwokacka Adwokat Barbara Babka, ul. ul. Mikołaja Kopernika 12/7, 40-064 Katowice, NIP: 6511639806, REGON: 384043894</strong>.</p>
+					<p>Niniejsza polityka dotyczy Serwisu www, funkcjonującego pod adresem url: <strong>adwokat-babka.pl</strong>. Administratorem serwisu oraz danych osobowych jest <strong>{firm.name}, {firm.address.streetAddress}, {firm.address.postalCode} {firm.address.addressLocality}, NIP: {firm.nip}, REGON: {firm.regon}</strong>.</p>
 				</section>
 
 				<section>
@@ -36,7 +41,7 @@ import Footer from '../components/Footer';
 
 				<section>
 					<h2 class="text-xl font-serif text-brand-dark mt-8 mb-4">5. Kontakt</h2>
-					<p>W celu realizacji swoich praw lub uzyskania dodatkowych informacji prosimy o kontakt pod adresem e-mail: <strong>adwokat.barbara.babka@gmail.com</strong>.</p>
+					<p>W celu realizacji swoich praw lub uzyskania dodatkowych informacji prosimy o kontakt pod adresem e-mail: <strong>{firm.email}</strong>.</p>
 				</section>
 			</div>
 		</div>

@@ -1,0 +1,61 @@
+---
+import { firm, practiceAreaTitles } from '../data/firm';
+
+interface Props {
+  service?: { name: string; label: string; description: string; url: string };
+}
+
+const { service } = Astro.props;
+const home = new URL('/', Astro.site);
+const legalService = {
+  '@context': 'https://schema.org',
+  '@type': 'LegalService',
+  '@id': new URL('#kancelaria', home).href,
+  name: firm.name,
+  description: firm.description,
+  url: home.href,
+  image: new URL('/babka.png', home).href,
+  logo: new URL('/fav.png', home).href,
+  telephone: firm.phones.map(({ telephone }) => telephone),
+  email: firm.email,
+  taxID: firm.nip,
+  address: { '@type': 'PostalAddress', ...firm.address },
+  hasMap: firm.map,
+  areaServed: { '@type': 'City', name: firm.address.addressLocality },
+  hasOfferCatalog: {
+    '@type': 'OfferCatalog',
+    name: 'Specjalizacje kancelarii',
+    itemListElement: Object.values(practiceAreaTitles).map(name => ({
+      '@type': 'Offer',
+      itemOffered: { '@type': 'Service', name },
+    })),
+  },
+};
+
+const serviceData = service && {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'Service',
+      '@id': service.url + '#usluga',
+      name: service.name,
+      url: service.url,
+      description: service.description,
+      provider: { '@id': legalService['@id'] },
+      areaServed: legalService.areaServed,
+    },
+    {
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Strona główna', item: home.href },
+        { '@type': 'ListItem', position: 2, name: 'Specjalizacje', item: new URL('#specjalizacje', home).href },
+        { '@type': 'ListItem', position: 3, name: service.label, item: service.url },
+      ],
+    },
+  ],
+};
+
+const jsonLd = (data: object) => JSON.stringify(data).replaceAll('<', '\\u003c');
+---
+<script type="application/ld+json" set:html={jsonLd(legalService)} />
+{serviceData && <script type="application/ld+json" set:html={jsonLd(serviceData)} />}

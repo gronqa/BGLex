@@ -1,0 +1,110 @@
+---
+import ServicePage from '../layouts/ServicePage.astro';
+import { FilePenLine, UsersRound, House } from 'lucide-react';
+
+const scope = [
+  {
+    icon: FilePenLine,
+    title: 'Orzekanie o winie',
+    text: 'Porozmawiamy o tym, kiedy warto wnosić o ustalenie winy. Wyjaśnię, co może się zmienić w Twojej sytuacji, jeśli oboje zdecydujecie się na rozwód bez orzekania o winie.',
+  },
+  {
+    icon: UsersRound,
+    title: 'Dzieci i alimenty',
+    text: 'Pomogę Ci zaplanować opiekę nad dziećmi, kontakty z drugim rodzicem i podział wydatków. Możemy zacząć od rozpisania zwykłego tygodnia, ferii i świąt.',
+    link: { href: '/prawo-rodzinne-katowice/', label: 'Alimenty i kontakty z dziećmi' },
+  },
+  {
+    icon: House,
+    title: 'Podział majątku',
+    text: 'Przyjrzymy się temu, co należy do majątku wspólnego. Omówimy korzystanie z mieszkania po rozwodzie i to, czy podział majątku warto przeprowadzić osobno.',
+    link: { href: '/blog/podzial-majatku-po-rozwodzie/', label: 'Podział majątku po rozwodzie' },
+  },
+];
+
+const steps = [
+  {
+    title: 'Rozmowa o Twojej sytuacji',
+    text: 'Spotkamy się w Katowicach lub online. Zaczniemy od spraw pilnych. Jeśli masz już pismo z sądu, sprawdzimy jego treść i termin na odpowiedź.',
+  },
+  {
+    title: 'Przygotowanie stanowiska',
+    text: 'Ustalimy, w czym oboje się zgadzacie, a co pozostaje sporne. Dobierzemy dokumenty i inne dowody, które pomogą przedstawić sądowi Twoje stanowisko.',
+  },
+  {
+    title: 'Rozprawa i wyrok',
+    text: 'Przed rozprawą omówimy, jak może przebiegać przesłuchanie. Będę reprezentować Cię przed sądem, a po ogłoszeniu wyroku wyjaśnię jego skutki i możliwe dalsze kroki.',
+  },
+];
+
+const documents = [
+  'Pisma z sądu i daty ich odbioru, jeśli sprawa już się toczy',
+  'Odpis aktu małżeństwa i odpisy aktów urodzenia wspólnych małoletnich dzieci, jeśli masz je pod ręką',
+  'Zestawienie miesięcznych wydatków na dzieci i informacje o dochodach rodziców',
+  'Krótkie notatki z datami ważnych wydarzeń i pytaniami do adwokata',
+];
+
+const questions = [
+  {
+    question: 'Do którego sądu wnieść pozew o rozwód w Katowicach?',
+    answer: 'Sprawę o rozwód rozpoznaje sąd okręgowy. Jeśli ostatnie wspólne miejsce zamieszkania małżonków było w okręgu Sądu Okręgowego w Katowicach i przynajmniej jedno z nich nadal w tym okręgu mieszka lub zwykle przebywa, sprawa trafi do tego sądu. W przeciwnym razie decyduje miejsce zamieszkania strony pozwanej, a gdy i tej podstawy brakuje, strony wnoszącej pozew.',
+    source: { href: 'https://eli.gov.pl/eli/DU/2026/468/ogl', label: 'Kodeks postępowania cywilnego, art. 17 i 41' },
+  },
+  {
+    question: 'Czy można się rozwieść bez orzekania o winie?',
+    answer: 'Tak. Jeśli oboje małżonkowie o to wnoszą, sąd nie rozstrzyga o winie. Nadal bada, czy rozkład pożycia jest zupełny i trwały oraz czy nie ma przeszkód do orzeczenia rozwodu.',
+    source: { href: 'https://eli.gov.pl/eli/DU/2026/236/ogl', label: 'Kodeks rodzinny i opiekuńczy, art. 56 i 57' },
+  },
+  {
+    question: 'Czy możemy sami zaplanować opiekę nad dziećmi?',
+    answer: 'Możecie przygotować pisemne porozumienie o wykonywaniu władzy rodzicielskiej i kontaktach z dziećmi. Sąd uwzględni je, jeśli jest zgodne z dobrem dziecka. Warto opisać w nim na przykład odbieranie dzieci ze szkoły i organizację wakacji.',
+    source: { href: 'https://eli.gov.pl/eli/DU/2026/236/ogl', label: 'Kodeks rodzinny i opiekuńczy, art. 58' },
+  },
+  {
+    question: 'Czy sąd podzieli majątek podczas rozwodu?',
+    answer: 'Na wniosek jednego z małżonków sąd może podzielić wspólny majątek w wyroku rozwodowym, jeśli nie przedłuży to nadmiernie postępowania. Na spotkaniu omówimy, czy w Waszej sprawie taki wniosek ma sens.',
+    source: { href: 'https://eli.gov.pl/eli/DU/2026/236/ogl', label: 'Kodeks rodzinny i opiekuńczy, art. 58 § 3' },
+  },
+  {
+    question: 'Ile czasu może potrwać sprawa rozwodowa?',
+    answer: 'Zależy to między innymi od terminów rozpraw, liczby świadków i tego, czy potrzebne będą opinie biegłych. Po rozmowie o punktach spornych wyjaśnię, co może wpłynąć na czas trwania Twojej sprawy.',
+  },
+];
+---
+
+<ServicePage
+  title="Adwokat rozwodowy w Katowicach | Barbara Babka"
+  description="Adwokat Barbara Babka w Katowicach pomaga w sprawach o rozwód z orzekaniem o winie lub bez. Sprawdź koszty, dokumenty i umów konsultację w kancelarii lub online."
+  label="Rozwód"
+  category="Prawo rodzinne"
+  heading="Adwokat rozwodowy"
+  socialCard="rozwod-katowice"
+  image="/images/rozwod-katowice.webp"
+  intro="Pomogę Ci przygotować pozew o rozwód lub odpowiedź na pozew. Wspólnie omówimy opiekę nad dziećmi, alimenty i podział majątku."
+  processHeading="Jak przebiega sprawa rozwodowa?"
+  {scope}
+  {steps}
+  {documents}
+  {questions}
+>
+  <Fragment slot="costs">
+    <h2 class="service-heading">Ile kosztuje rozwód?</h2>
+    <p>
+      Opłata sądowa za złożenie pozwu o rozwód wynosi <strong>600 zł</strong>.
+      W toku sprawy mogą pojawić się dodatkowe wydatki, na przykład na opinię biegłego.
+    </p>
+    <a class="service-link" href="https://katowice.so.gov.pl/sprawy-z-zakresu-prawa-cywilnego-i-rodzinnego,new,mg,222.html,121">
+      Tabela opłat Sądu Okręgowego w Katowicach
+    </a>
+    <p>
+      <strong>Wynagrodzenie adwokata</strong> ustalamy osobno przed rozpoczęciem współpracy.
+      Koszt zależy m.in. od tego, czy potrzebujesz pomocy przy jednym piśmie, czy reprezentacji w całym postępowaniu.
+    </p>
+    <a class="service-link" href="/zasady-wspolpracy/">Zasady współpracy z kancelarią</a>
+  </Fragment>
+  <Fragment slot="bio">
+    Prowadzę sprawy rodzinne, w tym rozwody z orzekaniem o winie.
+    Na pierwszym spotkaniu porozmawiamy o tym, co jest dla Ciebie najważniejsze.
+    Przyjmuję w Katowicach i online.
+  </Fragment>
+</ServicePage>

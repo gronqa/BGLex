@@ -1,17 +1,54 @@
 import React, { useState } from 'react';
+import { practiceAreaTitles } from '../data/firm';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Gavel, Users, ShieldCheck, Scale, ChevronDown, ChevronUp } from 'lucide-react';
+import { Gavel, Users, ShieldCheck, Scale, ChevronDown, ChevronUp, ArrowRight } from 'lucide-react';
+
+const damages = {
+  href: '/odszkodowania-katowice/',
+  title: 'Odszkodowania i zadośćuczynienie',
+  detail: 'Odszkodowania, renty i zadośćuczynienie',
+};
+const liability = {
+  href: '/szkody-oc-katowice/',
+  title: 'Szkody z OC sprawcy',
+  detail: 'Wypadki komunikacyjne i szkody z OC',
+};
+const medical = {
+  href: '/prawo-medyczne-katowice/',
+  title: 'Prawo medyczne',
+  detail: 'Błędy medyczne i prawa pacjenta',
+};
+const family = {
+  href: '/prawo-rodzinne-katowice/',
+  title: 'Prawo rodzinne i alimenty',
+  detail: 'Alimenty (podwyższenie, obniżenie)',
+};
+const criminal = {
+  href: '/prawo-karne-katowice/',
+  title: 'Prawo karne i obrona',
+  detail: 'Obrona przed sądem i w postępowaniu przygotowawczym',
+};
+const monitoring = {
+  href: '/dozor-elektroniczny-katowice/',
+  title: 'Dozór elektroniczny (SDE)',
+  detail: 'Dozór elektroniczny (SDE, tzw. bransoleta)',
+};
+const divorce = {
+  href: '/rozwod-katowice/',
+  title: 'Rozwód w Katowicach',
+  detail: 'Rozwód z orzekaniem o winie lub bez',
+};
 
 const practiceAreas = [
   {
     id: 'cywilne',
-    title: 'Prawo Cywilne',
+    title: practiceAreaTitles.cywilne,
     icon: Gavel,
     description: 'Kompleksowa pomoc w sprawach o odszkodowania, spadki oraz bieżące sprawy cywilne.',
     sections: [
       {
         subtitle: 'Sprawy o odszkodowanie, rentę i zadośćuczynienie',
-        items: ['Wypadki przy pracy', 'Szkody górnicze', 'Błędy lekarskie', 'Wypadki komunikacyjne']
+        items: [damages, liability, medical, 'Wypadki przy pracy', 'Szkody górnicze']
       },
       {
         subtitle: 'Sprawy spadkowe',
@@ -29,17 +66,17 @@ const practiceAreas = [
   },
   {
     id: 'rodzinne',
-    title: 'Prawo Rodzinne',
+    title: practiceAreaTitles.rodzinne,
     icon: Users,
     description: 'Delikatne podejście do spraw małżeńskich, opiekuńczych oraz dotyczących małoletnich.',
     sections: [
       {
         subtitle: 'Sprawy małżeńskie',
-        items: ['Rozwód (z orzekaniem o winie lub bez)', 'Separacja małżonków', 'Podział majątku wspólnego']
+        items: [divorce, 'Separacja małżonków', 'Podział majątku wspólnego']
       },
       {
         subtitle: 'Sprawy dotyczące małoletnich',
-        items: ['Alimenty (podwyższenie, obniżenie)', 'Regulowanie kontaktów z dziećmi', 'Ustalenie lub zaprzeczenie ojcostwa', 'Sprawy o demoralizację']
+        items: [family, 'Regulowanie kontaktów z dziećmi', 'Ustalenie lub zaprzeczenie ojcostwa', 'Sprawy o demoralizację']
       },
       {
         subtitle: 'Pozostałe sprawy rodzinne',
@@ -49,17 +86,17 @@ const practiceAreas = [
   },
   {
     id: 'karne',
-    title: 'Prawo Karne',
+    title: practiceAreaTitles.karne,
     icon: ShieldCheck,
     description: 'Skuteczna obrona i reprezentacja na każdym etapie postępowania karnego i wykonawczego.',
     sections: [
       {
         subtitle: 'Obrona Klientów',
-        items: ['Udział w przesłuchaniach (świadek/podejrzany)', 'Wsparcie przy zatrzymaniu i aresztowaniu', 'Reprezentacja przed sądem i w postępowaniu przygotowawczym', 'Sporządzanie pism i zażaleń']
+        items: ['Udział w przesłuchaniach (świadek/podejrzany)', 'Wsparcie przy zatrzymaniu i aresztowaniu', criminal, 'Sporządzanie pism i zażaleń']
       },
       {
         subtitle: 'Postępowanie wykonawcze',
-        items: ['Wyrok łączny', 'Odroczenie lub przerwa w karze', 'Warunkowe przedterminowe zwolnienie', 'Dozór elektroniczny (bransoleta)']
+        items: ['Wyrok łączny', 'Odroczenie lub przerwa w karze', 'Warunkowe przedterminowe zwolnienie', monitoring]
       },
       {
         subtitle: 'Reprezentowanie pokrzywdzonych',
@@ -69,7 +106,7 @@ const practiceAreas = [
   },
   {
     id: 'gospodarcze',
-    title: 'Prawo Gospodarcze',
+    title: practiceAreaTitles.gospodarcze,
     icon: Scale,
     description: 'Profesjonalna obsługa prawna przedsiębiorców, spółek oraz windykacja należności.',
     sections: [
@@ -101,10 +138,12 @@ const PracticeAreas = () => {
             expandedId === area.id ? 'ring-1 ring-brand-gold md:col-span-2' : ''
           }`}
         >
-          <div className="p-10">
+          <div className="flex flex-col h-full p-7 sm:p-10">
             <div className="flex items-start justify-between mb-6">
               <area.icon className="text-brand-gold" size={48} />
-              <button 
+              <button
+                aria-label={`${expandedId === area.id ? 'Zwiń' : 'Rozwiń'} – ${area.title}`}
+                aria-expanded={expandedId === area.id}
                 onClick={() => toggleExpand(area.id)}
                 className="text-brand-gold hover:text-brand-dark transition-colors"
               >
@@ -113,9 +152,24 @@ const PracticeAreas = () => {
             </div>
             
             <h4 className="text-2xl font-serif mb-4 text-brand-dark">{area.title}</h4>
-            <p className="text-gray-600 font-light text-base mb-8 leading-relaxed max-w-xl">
+            <p className="text-gray-600 font-light text-base mb-4 leading-relaxed max-w-xl">
               {area.description}
             </p>
+
+            {expandedId !== area.id && (
+              <div className="divide-y divide-gray-100">
+                {area.sections.flatMap(section => section.items.map(item => typeof item === 'string' ? null : (
+                  <a
+                    key={item.href}
+                    href={item.href}
+                    className="group flex items-center justify-between gap-3 py-3 text-brand-dark font-semibold hover:underline underline-offset-4 decoration-brand-gold"
+                  >
+                    {item.title}
+                    <ArrowRight size={17} className="shrink-0 text-brand-gold transition-transform group-hover:translate-x-1" aria-hidden="true" />
+                  </a>
+                )))}
+              </div>
+            )}
 
             <AnimatePresence>
               {expandedId === area.id && (
@@ -125,7 +179,7 @@ const PracticeAreas = () => {
                   exit={{ opacity: 0, height: 0 }}
                   transition={{ duration: 0.5, ease: "easeInOut" }}
                 >
-                  <div className="grid grid-cols-1 md:grid-cols-2 gap-12 pt-8 border-t border-gray-100">
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-12 mt-4 pt-8 border-t border-gray-100">
                     {area.sections.map((section, idx) => (
                       <div key={idx}>
                         <h5 className="text-brand-gold uppercase tracking-widest text-xs font-bold mb-4">
@@ -135,7 +189,11 @@ const PracticeAreas = () => {
                           {section.items.map((item, itemIdx) => (
                             <li key={itemIdx} className="flex items-start gap-3 text-sm text-gray-600 font-light leading-snug">
                               <span className="w-1.5 h-1.5 bg-brand-gold/40 rounded-full mt-1.5 shrink-0"></span>
-                              {item}
+                              {typeof item === 'string' ? item : (
+                                <a href={item.href} className="text-brand-dark underline underline-offset-4 hover:decoration-brand-gold">
+                                  {item.detail} <ArrowRight size={14} className="inline" aria-hidden="true" />
+                                </a>
+                              )}
                             </li>
                           ))}
                         </ul>
@@ -146,15 +204,18 @@ const PracticeAreas = () => {
               )}
             </AnimatePresence>
 
-            <button 
-              onClick={() => toggleExpand(area.id)}
-              className="mt-8 text-brand-dark text-xs uppercase tracking-widest font-bold flex items-center hover:text-brand-gold transition-colors group"
-            >
-              {expandedId === area.id ? 'Zwiń szczegóły' : 'Zobacz więcej'} 
-              <span className={`ml-2 transition-transform duration-300 ${expandedId === area.id ? 'rotate-180' : 'group-hover:translate-y-1'}`}>
-                <ChevronDown size={14} />
-              </span>
-            </button>
+            <div className="mt-auto pt-5">
+              <button
+                onClick={() => toggleExpand(area.id)}
+                aria-expanded={expandedId === area.id}
+                className="text-brand-dark text-xs uppercase tracking-widest font-bold flex items-center hover:text-brand-gold transition-colors group py-2"
+              >
+                {expandedId === area.id ? 'Zwiń szczegóły' : 'Zobacz więcej'}
+                <span className={`ml-2 transition-transform duration-300 ${expandedId === area.id ? 'rotate-180' : 'group-hover:translate-y-1'}`}>
+                  <ChevronDown size={14} />
+                </span>
+              </button>
+            </div>
           </div>
         </div>
       ))}

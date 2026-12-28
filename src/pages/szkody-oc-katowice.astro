@@ -1,0 +1,103 @@
+---
+import ServicePage from '../layouts/ServicePage.astro';
+import { CarFront, Wrench, HeartPulse } from 'lucide-react';
+
+const scope = [
+  {
+    icon: CarFront,
+    title: 'Zgłoszenie szkody',
+    text: 'Pomogę opisać okoliczności kolizji i zebrać zdjęcia, oświadczenia oraz dokumenty potwierdzające wydatki, na przykład na holowanie auta.',
+  },
+  {
+    icon: Wrench,
+    title: 'Koszt naprawy auta',
+    text: 'Porównamy zakres uszkodzeń, ceny części i stawki za robociznę. Przy szkodzie całkowitej przyjrzymy się wycenie auta sprzed wypadku i wartości pozostałości.',
+  },
+  {
+    icon: HeartPulse,
+    title: 'Obrażenia po wypadku',
+    text: 'Jeżeli w wypadku ucierpiało też Twoje zdrowie, osobno omówimy wydatki na leczenie, utracony dochód oraz możliwość dochodzenia zadośćuczynienia.',
+    link: { href: '/odszkodowania-katowice/', label: 'Odszkodowanie za uraz i zadośćuczynienie' },
+  },
+];
+
+const steps = [
+  {
+    title: 'Analiza decyzji',
+    text: 'Sprawdzimy daty zgłoszenia i wypłat oraz uzasadnienie decyzji. Ustalimy, czy spór dotyczy odpowiedzialności za wypadek, zakresu uszkodzeń czy wysokości odszkodowania.',
+  },
+  {
+    title: 'Porównanie wycen',
+    text: 'Zestawimy kosztorys ubezpieczyciela z wyceną warsztatu lub fakturą za naprawę. Wyodrębnimy konkretne różnice i ocenimy, czy warto skorzystać z pomocy rzeczoznawcy.',
+  },
+  {
+    title: 'Reklamacja i dopłata',
+    text: 'Przygotuję reklamację ze wskazaniem spornej kwoty i dokumentów, które ją uzasadniają. Po odpowiedzi omówimy propozycję ugody albo zasadność dochodzenia dopłaty przed sądem.',
+  },
+];
+
+const documents = [
+  'Numer szkody, datę jej zgłoszenia oraz dane ubezpieczyciela sprawcy',
+  'Zdjęcia uszkodzeń, oświadczenie uczestników kolizji lub informacje od policji',
+  'Decyzję ubezpieczyciela, jego kosztorys i potwierdzenia otrzymanych wypłat',
+  'Wycenę warsztatu, faktury za naprawę, holowanie lub najem auta zastępczego, jeśli je masz',
+];
+
+const questions = [
+  {
+    question: 'Do kogo zgłosić szkodę z OC sprawcy?',
+    answer: 'Jeśli zdarzenie obejmuje ubezpieczenie OC sprawcy, możesz skierować roszczenie bezpośrednio do jego ubezpieczyciela. Przygotuj dane pojazdów, datę zdarzenia i opis uszkodzeń.',
+    source: { href: 'https://eli.gov.pl/eli/DU/2026/783/ogl', label: 'Ustawa o ubezpieczeniach obowiązkowych, art. 19' },
+  },
+  {
+    question: 'Ile czasu ma ubezpieczyciel na wypłatę z OC?',
+    answer: 'Zasadniczo 30 dni od zgłoszenia szkody. Jeśli w tym czasie nie da się ustalić odpowiedzialności lub kwoty, ustawa dopuszcza wydłużenie terminu. W ciągu pierwszych 30 dni ubezpieczyciel powinien wyjaśnić przyczynę na piśmie i wypłacić część bezsporną.',
+    source: { href: 'https://eli.gov.pl/eli/DU/2026/783/ogl', label: 'Ustawa o ubezpieczeniach obowiązkowych, art. 14' },
+  },
+  {
+    question: 'Co sprawdzić, gdy kosztorys jest za niski?',
+    answer: 'Porównaj wykaz uszkodzonych części, czynności przewidziane przez warsztat i liczbę godzin pracy. Zaznacz pozycje, które pominięto lub wyceniono inaczej, i zachowaj obie kalkulacje.',
+  },
+  {
+    question: 'Czy mogę skonsultować sprawę po otrzymaniu przelewu?',
+    answer: 'Tak. Zabierz decyzję, potwierdzenie wypłaty i treść ewentualnej ugody. Sprawdzimy, co obejmował przelew i czy wcześniejsze ustalenia mają wpływ na możliwość dochodzenia dalszych kwot.',
+  },
+  {
+    question: 'Czy OC sprawcy obejmuje też uszczerbek na zdrowiu?',
+    answer: 'Tak, jeśli posiadacz lub kierujący odpowiada za taką szkodę związaną z ruchem pojazdu. Oprócz dokumentów dotyczących auta warto zebrać historię leczenia, zalecenia i rachunki za rehabilitację.',
+    source: { href: 'https://eli.gov.pl/eli/DU/2026/783/ogl', label: 'Ustawa o ubezpieczeniach obowiązkowych, art. 34' },
+  },
+];
+---
+
+<ServicePage
+  title="Odszkodowanie z OC sprawcy w Katowicach | Barbara Babka"
+  description="Za niska wypłata z OC sprawcy? Adwokat Barbara Babka w Katowicach pomaga sprawdzić kosztorys naprawy, przygotować reklamację i dochodzić dopłaty."
+  label="Szkody z OC"
+  category="Kolizje i wypadki drogowe"
+  heading="Szkody z OC sprawcy"
+  socialCard="szkody-oc-katowice"
+  image="/images/szkody-oc-katowice.webp"
+  intro="Warsztat wycenił naprawę drożej niż ubezpieczyciel? Porównam oba kosztorysy i sprawdzę, czy masz podstawy, by domagać się dopłaty z OC sprawcy."
+  processHeading="Jak zakwestionować wycenę szkody?"
+  {scope}
+  {steps}
+  {documents}
+  {questions}
+>
+  <Fragment slot="costs">
+    <h2 class="service-heading">Czy warto dochodzić dopłaty z OC?</h2>
+    <p>
+      Najpierw porównamy <strong>wysokość spornej kwoty</strong> z przewidywanymi kosztami pomocy prawnej. Oszacujemy też, ile może kosztować dodatkowa wycena pojazdu, jeśli okaże się potrzebna.
+    </p>
+    <p>
+      Możesz zlecić mi samą analizę decyzji lub przygotowanie reklamacji. Jeśli sprawa ma trafić do sądu, osobno omówimy opłatę od pozwu, wydatki na biegłego i wynagrodzenie za reprezentację.
+    </p>
+    <a class="service-link" href="/zasady-wspolpracy/">Zasady współpracy z kancelarią</a>
+  </Fragment>
+  <Fragment slot="bio">
+    Prowadzę sprawy o odszkodowanie po kolizjach i wypadkach drogowych.
+    Na spotkaniu w Katowicach lub online przejdziemy przez decyzję ubezpieczyciela punkt po punkcie.
+    Wyjaśnię, co można zakwestionować i jak to uzasadnić.
+  </Fragment>
+</ServicePage>

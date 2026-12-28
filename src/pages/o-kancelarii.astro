@@ -2,64 +2,71 @@
 import Layout from '../layouts/Layout.astro';
 import Header from '../components/Header';
 import Footer from '../components/Footer';
-import { Shield, Award, Users, Scale, BookOpen, HeartPulse } from 'lucide-react';
+import { Shield, Award, Users } from 'lucide-react';
 ---
 
-<Layout title="O Kancelarii">
+<Layout
+	socialCard="o-kancelarii"
+	title="O kancelarii | Adwokat Barbara Babka w Katowicach"
+	description="Poznaj adwokat Barbarę Babkę z Katowic. Prowadzi sprawy karne i rodzinne, w tym sprawy o rozwód z orzekaniem o winie, alimenty i kontakty z dziećmi."
+>
 	<Header client:load />
 	
-	<main class="pt-48 pb-0">
+	<main class="pt-28 md:pt-48">
 		<!-- Intro Section -->
-		<section class="container mx-auto px-4 mb-32">
-			<div class="max-w-4xl mx-auto text-center mb-16">
+		<section class="container mx-auto px-5 mb-20 md:mb-32">
+			<div class="max-w-4xl mx-auto text-center mb-10 md:mb-16">
 				<span class="text-brand-gold uppercase tracking-[0.3em] text-xs font-bold mb-4 block">Poznaj nas</span>
-				<h1 class="text-4xl md:text-6xl font-serif text-brand-dark mb-8 leading-tight">O Kancelarii</h1>
-				<div class="h-[1px] w-20 bg-brand-gold mx-auto mb-8"></div>
-				<p class="text-xl text-gray-600 font-light leading-relaxed">
+				<h1 class="text-4xl md:text-6xl font-serif text-brand-dark mb-5 md:mb-8 leading-tight">O Kancelarii</h1>
+				<div class="h-[1px] w-20 bg-brand-gold mx-auto mb-5 md:mb-8"></div>
+				<p class="text-lg md:text-xl text-gray-600 font-light leading-relaxed md:leading-relaxed">
 					Kancelaria Adwokacka Adwokat Barbara Babka to miejsce, w którym profesjonalizm łączy się z indywidualnym podejściem do każdego klienta. Naszą misją jest świadczenie usług prawnych na najwyższym poziomie, dbając o bezpieczeństwo i interesy osób, które nam zaufały.
 				</p>
 			</div>
 
-			<!-- Team Section -->
-			<div class="space-y-32">
-				<!-- Barbara Babka -->
-				<div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-start">
-					<div class="relative order-2 lg:order-1">
-						<div class="aspect-[4/5] bg-brand-dark overflow-hidden shadow-2xl border border-brand-gold/20">
-							<img 
-								src="/babka.png" 
-								alt="Adwokat Barbara Babka" 
-								class="w-full h-full object-cover opacity-90"
-							/>
-						</div>
-						<div class="absolute -bottom-6 -right-6 bg-brand-gold p-8 hidden md:block shadow-xl">
-							<span class="text-brand-dark font-serif text-2xl block italic leading-none">Barbara Babka</span>
-							<span class="text-brand-dark uppercase tracking-widest text-[10px] font-bold">Adwokat</span>
-						</div>
-					</div>
-					<div class="order-1 lg:order-2">
+			<div class="mx-auto grid max-w-6xl items-start gap-6 lg:grid-cols-[2fr_3fr] lg:gap-16">
+				<img
+					src="/images/barbara-babka.webp"
+					width="886"
+					height="886"
+					alt="Adwokat Barbara Babka"
+					class="mx-auto w-full max-w-64 rounded-full md:max-w-xs lg:sticky lg:top-48 lg:max-w-md"
+				/>
+				<div>
+					<div class="mb-6 text-center lg:text-left">
 						<h2 class="text-3xl font-serif text-brand-dark mb-2">Barbara Babka</h2>
-						<span class="text-brand-gold uppercase tracking-widest text-xs font-bold block mb-6">Adwokat</span>
-						<div class="prose prose-brand text-gray-600 font-light leading-relaxed space-y-4">
-							<p class="text-justify">
-								Jestem absolwentką Wydziału Prawa i Administracji Uniwersytetu Śląskiego w Katowicach, gdzie w 2011 roku ukończyłam studia na kierunku prawo, a także Wydziału Nauk Społecznych na kierunku politologia ze specjalizacją samorządową. Ukończyłam również studia podyplomowe z zakresu strategii podatkowych na Uniwersytecie Ekonomicznym w Katowicach. W 2018 roku uzyskałam pozytywny wynik egzaminu adwokackiego.
-							</p>
-							<p class="text-justify">
-								Reprezentuję zarówno klientów indywidualnych, jak i przedsiębiorców. W praktyce zawodowej koncentruję się na sprawach karnych, w tym dotyczących przestępczości zorganizowanej, a także na sprawach rodzinnych, obejmujących w szczególności regulowanie kontaktów z dziećmi (w tym przeciwdziałanie tzw. alienacji rodzicielskiej), kształtowanie władzy rodzicielskiej oraz ustalanie wysokości alimentów, jak również na sprawach o rozwód, w tym w postępowaniach o szczególnie złożonym charakterze, z orzekaniem o winie.
-							</p>
-							<p class="text-justify">
-								Istotny obszar mojej działalności stanowią również sprawy cywilne, w szczególności dotyczące spadków, podziału majątku, regulowania stanu prawnego nieruchomości, w tym zniesienia współwłasności, sprawy mieszkaniowe, ochrony dóbr osobistych oraz roszczeń o odszkodowanie i zadośćuczynienie.
-							</p>
-							<p class="text-justify">
-								Prowadzę także sprawy gospodarcze oraz z zakresu prawa pracy, w szczególności obejmujące opracowywanie i opiniowanie regulaminów pracy oraz innych wewnętrznych aktów prawnych obowiązujących w przedsiębiorstwach.
-							</p>
-							<p class="text-justify">
-								Doświadczenie zawodowe pozwala mi świadczyć kompleksową pomoc prawną zarówno na etapie doradztwa, jak i w postępowaniach przed organami ścigania, sądami powszezymi oraz Sądem Najwyższym.
-							</p>
-						</div>
+						<span class="text-brand-gold uppercase tracking-widest text-xs font-bold block">Adwokat</span>
+					</div>
+					<div class="space-y-5 text-gray-600 font-light leading-relaxed md:text-lg md:leading-relaxed">
+						<p>
+							Absolwentka Wydziału Prawa i Administracji Uniwersytetu Śląskiego w Katowicach, gdzie w 2011 roku ukończyła studia na kierunku prawo, oraz Wydziału Nauk Społecznych tej uczelni na kierunku politologia, ze specjalizacją samorządową. Ukończyła również studia podyplomowe z zakresu strategii podatkowych na Uniwersytecie Ekonomicznym w Katowicach. W 2018 roku zdała egzamin adwokacki.
+						</p>
+						<p>
+							Posiada wieloletnie doświadczenie w reprezentowaniu klientów indywidualnych oraz przedsiębiorców, ze szczególnym uwzględnieniem postępowań o wysokim stopniu złożoności prawnej i faktycznej.
+						</p>
+						<p>
+							Istotny obszar jej praktyki zawodowej stanowi prawo karne, w tym sprawy dotyczące przestępczości zorganizowanej. Występuje zarówno w charakterze obrońcy, jak i pełnomocnika osób pokrzywdzonych oraz oskarżycieli posiłkowych, zapewniając pomoc prawną na wszystkich etapach postępowania karnego.
+						</p>
+						<p>
+							Zajmuje się także sprawami z zakresu prawa karnego wykonawczego, w szczególności dotyczącymi odbywania kary pozbawienia wolności w systemie dozoru elektronicznego, odroczenia wykonania kary, przerwy w jej odbywaniu oraz warunkowego przedterminowego zwolnienia.
+						</p>
+						<p>
+							Szczególne miejsce w jej praktyce zawodowej zajmuje również prawo rodzinne. Prowadzi sprawy o rozwód, w tym rozwody z orzekaniem o winie, ze szczególnym uwzględnieniem spraw o złożonym charakterze faktycznym i dowodowym. Reprezentuje klientów w sprawach dotyczących władzy rodzicielskiej, kontaktów z małoletnimi dziećmi, przeciwdziałania alienacji rodzicielskiej, pieczy zastępczej oraz obowiązku alimentacyjnego.
+						</p>
+						<p>
+							Jej doświadczenie obejmuje także szeroko rozumiane prawo cywilne, w szczególności sprawy spadkowe, sprawy o podział majątku, regulowanie stanu prawnego nieruchomości, zniesienie współwłasności, sprawy mieszkaniowe oraz ochronę dóbr osobistych. Istotny obszar jej praktyki cywilistycznej stanowi również dochodzenie roszczeń o odszkodowanie i zadośćuczynienie za doznaną krzywdę.
+						</p>
+						<p>
+							W ramach obsługi prawnej przedsiębiorców zajmuje się sprawami gospodarczymi oraz zagadnieniami z zakresu prawa pracy, w tym opracowywaniem i opiniowaniem regulaminów pracy, regulaminów wynagradzania oraz innych wewnątrzzakładowych aktów prawa pracy.
+						</p>
+						<p>
+							Reprezentuje klientów przed organami ścigania, sądami powszechnymi oraz Sądem Najwyższym, zapewniając kompleksową pomoc prawną zarówno na etapie doradztwa, jak i reprezentacji procesowej.
+						</p>
+						<p>
+							W swojej praktyce zawodowej szczególną wagę przywiązuje do wnikliwej analizy materiału dowodowego, precyzyjnej argumentacji prawnej oraz opracowywania indywidualnych strategii procesowych. Łączy wiedzę prawniczą z analitycznym podejściem do powierzonych spraw, konsekwencją w działaniu oraz dbałością o ochronę interesów klienta.
+						</p>
 					</div>
 				</div>
-
 			</div>
 		</section>
 
