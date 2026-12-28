@@ -67,9 +67,18 @@ import { Shield, Award, Users } from 'lucide-react';
 			<hr class="mx-auto my-12 w-20 border-brand-gold md:my-16" />
 
 			<TeamMember id="klaudiusz-gamza" name="Klaudiusz Gamza" role="Aplikant Adwokacki">
-				<div slot="portrait" class="gold-frame">
-					<div class="studio-backdrop aspect-square overflow-hidden rounded-full">
-						<svg width="0" height="0" class="absolute" aria-hidden="true">
+				<div slot="portrait" class="gold-frame relative aspect-square rounded-full overflow-hidden">
+					<div class="studio-backdrop absolute rounded-full overflow-hidden">
+						<img
+							src="/images/klaudiusz-gamza.webp"
+							width="1024"
+							height="1024"
+							loading="lazy"
+							alt="Aplikant adwokacki Klaudiusz Gamza"
+						/>
+					</div>
+					<svg viewBox="0 0 886 886" class="absolute inset-0 w-full h-full pointer-events-none" aria-hidden="true">
+						<defs>
 							<filter id="gamza-background" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
 								<!-- Fade the white studio background using blue values between 199 and 249. -->
 								<feColorMatrix type="matrix" values="1 0 0 0 0
@@ -81,15 +90,22 @@ import { Shield, Award, Users } from 'lucide-react';
 								<feComposite in="SourceGraphic" in2="shirt" operator="in" />
 								<feComposite in2="subject" operator="over" />
 							</filter>
-						</svg>
-						<img
-							src="/images/klaudiusz-gamza.webp"
-							width="1024"
-							height="1024"
-							loading="lazy"
-							alt="Aplikant adwokacki Klaudiusz Gamza"
-						/>
-					</div>
+							<!-- The gold rim is part of the 886 × 886 portrait. Trace its inner edge in source pixels. -->
+							<clipPath id="portrait-rim">
+								<path clip-rule="evenodd" d="M0 0H886V886H0Z
+									M840.2 442
+									C841.1 552.6 788.3 660.9 723.6 727.6
+									C650.1 803.2 550.9 852 438 852.5
+									C330.4 853 228.5 805.7 152.5 727.5
+									C81.8 654.9 35 541.8 34 442
+									C33.1 347.1 73.6 238.9 153.9 157.9
+									C225.1 85.9 326.6 34.8 438 33.9
+									C555.1 32.9 660.6 93 722.5 157.5
+									C798.7 236.7 839.3 336.6 840.2 442Z" />
+							</clipPath>
+						</defs>
+						<image href={portrait.src} width={portrait.width} height={portrait.height} clip-path="url(#portrait-rim)" />
+					</svg>
 				</div>
 				<p>
 					Absolwent jednolitych studiów magisterskich na kierunku prawo na Wydziale Nauk Społecznych i Humanistycznych Akademii Humanitas. Aplikant adwokacki przy Okręgowej Radzie Adwokackiej w Katowicach. Słuchacz studiów podyplomowych na kierunku „Prawo Nowych Technologii” w Instytucie Nauk Prawnych Polskiej Akademii Nauk.
@@ -157,21 +173,12 @@ import { Shield, Award, Users } from 'lucide-react';
 </Layout>
 
 <style>
-	/* Match the gold rim and outer margin built into Barbara's portrait. */
-	.gold-frame {
-		margin: 3%;
-		padding: 1.1%;
-		border-radius: 50%;
-		background: conic-gradient(
-			#805416, #fff4ac 12%, #906114 23%, #f6dd82 32%, #6f430a 45%,
-			#ffef9f 55%, #a3741c 68%, #fff3ad 79%, #976514 91%, #805416
-		);
-		box-shadow: inset 0 0 0 1px #b58b3e;
-	}
 	.studio-backdrop {
+		inset: 2%;
+		padding: 2.1%;
 		background: radial-gradient(ellipse at 38% 34%, #d7d9e7, #c8c9d4 53%, #afb3c2);
 	}
-	.studio-backdrop img {
+	.gold-frame img {
 		filter: url(#gamza-background);
 		transform: translateY(7%) scale(.94);
 	}
