@@ -68,7 +68,20 @@ import { Shield, Award, Users } from 'lucide-react';
 
 			<TeamMember id="klaudiusz-gamza" name="Klaudiusz Gamza" role="Aplikant Adwokacki">
 				<div slot="portrait" class="gold-frame">
-					<div class="aspect-square overflow-hidden rounded-full bg-[#fdfdfd]">
+					<div class="studio-backdrop aspect-square overflow-hidden rounded-full">
+						<svg width="0" height="0" class="absolute" aria-hidden="true">
+							<filter id="gamza-background" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
+								<!-- Fade the white studio background using blue values between 199 and 249. -->
+								<feColorMatrix type="matrix" values="1 0 0 0 0
+									0 1 0 0 0
+									0 0 1 0 0
+									0 0 -5.1 0 4.98" result="subject" />
+								<!-- Keep the light shirt opaque. -->
+								<feFlood x="34%" y="64%" width="32%" height="36%" flood-color="white" result="shirt" />
+								<feComposite in="SourceGraphic" in2="shirt" operator="in" />
+								<feComposite in2="subject" operator="over" />
+							</filter>
+						</svg>
 						<img
 							src="/images/klaudiusz-gamza.webp"
 							width="1024"
@@ -155,7 +168,11 @@ import { Shield, Award, Users } from 'lucide-react';
 		);
 		box-shadow: inset 0 0 0 1px #b58b3e;
 	}
-	.gold-frame img {
+	.studio-backdrop {
+		background: radial-gradient(ellipse at 38% 34%, #d7d9e7, #c8c9d4 53%, #afb3c2);
+	}
+	.studio-backdrop img {
+		filter: url(#gamza-background);
 		transform: translateY(7%) scale(.94);
 	}
 </style>
