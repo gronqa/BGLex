@@ -44,26 +44,30 @@ const documents = [
   'Krótkie notatki z datami ważnych wydarzeń i pytaniami do adwokata',
 ];
 
+// Link directly to the published texts to bypass intermittent errors on ELI's /ogl pages.
+const familyCodeDivorce = 'https://eli.gov.pl/api/acts/DU/2026/236/text/T/D20260236L.pdf#page=10';
+const civilProcedureCode = 'https://eli.gov.pl/api/acts/DU/2026/468/text/T/D20260468L.pdf#page=6';
+
 const questions = [
   {
     question: 'Do którego sądu wnieść pozew o rozwód w Katowicach?',
     answer: 'Sprawę o rozwód rozpoznaje sąd okręgowy. Jeśli ostatnie wspólne miejsce zamieszkania małżonków było w okręgu Sądu Okręgowego w Katowicach i przynajmniej jedno z nich nadal w tym okręgu mieszka lub zwykle przebywa, sprawa trafi do tego sądu. W przeciwnym razie decyduje miejsce zamieszkania strony pozwanej, a gdy i tej podstawy brakuje, strony wnoszącej pozew.',
-    source: { href: 'https://eli.gov.pl/eli/DU/2026/468/ogl', label: 'Kodeks postępowania cywilnego, art. 17 i 41' },
+    source: { href: civilProcedureCode, label: 'Kodeks postępowania cywilnego, art. 17 i 41 (PDF, s. 6 i 8)' },
   },
   {
     question: 'Czy można się rozwieść bez orzekania o winie?',
     answer: 'Tak. Jeśli oboje małżonkowie o to wnoszą, sąd nie rozstrzyga o winie. Nadal bada, czy rozkład pożycia jest zupełny i trwały oraz czy nie ma przeszkód do orzeczenia rozwodu.',
-    source: { href: 'https://eli.gov.pl/eli/DU/2026/236/ogl', label: 'Kodeks rodzinny i opiekuńczy, art. 56 i 57' },
+    source: { href: familyCodeDivorce, label: 'Kodeks rodzinny i opiekuńczy, art. 56 i 57 (PDF, s. 10)' },
   },
   {
     question: 'Czy możemy sami zaplanować opiekę nad dziećmi?',
     answer: 'Możecie przygotować pisemne porozumienie o wykonywaniu władzy rodzicielskiej i kontaktach z dziećmi. Sąd uwzględni je, jeśli jest zgodne z dobrem dziecka. Warto opisać w nim na przykład odbieranie dzieci ze szkoły i organizację wakacji.',
-    source: { href: 'https://eli.gov.pl/eli/DU/2026/236/ogl', label: 'Kodeks rodzinny i opiekuńczy, art. 58' },
+    source: { href: familyCodeDivorce, label: 'Kodeks rodzinny i opiekuńczy, art. 58 (PDF, s. 10)' },
   },
   {
     question: 'Czy sąd podzieli majątek podczas rozwodu?',
     answer: 'Na wniosek jednego z małżonków sąd może podzielić wspólny majątek w wyroku rozwodowym, jeśli nie przedłuży to nadmiernie postępowania. Na spotkaniu omówimy, czy w Waszej sprawie taki wniosek ma sens.',
-    source: { href: 'https://eli.gov.pl/eli/DU/2026/236/ogl', label: 'Kodeks rodzinny i opiekuńczy, art. 58 § 3' },
+    source: { href: familyCodeDivorce, label: 'Kodeks rodzinny i opiekuńczy, art. 58 § 3 (PDF, s. 10)' },
   },
   {
     question: 'Ile czasu może potrwać sprawa rozwodowa?',
