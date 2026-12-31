@@ -67,54 +67,23 @@ import { Shield, Award, Users } from 'lucide-react';
 			<hr class="mx-auto my-12 w-20 border-brand-gold md:my-16" />
 
 			<TeamMember id="klaudiusz-gamza" name="Klaudiusz Gamza" role="Aplikant Adwokacki">
-				<div slot="portrait" class="gold-frame relative aspect-square rounded-full overflow-hidden">
-					<div class="studio-backdrop absolute rounded-full overflow-hidden">
-						<img
-							src="/images/klaudiusz-gamza.webp"
-							width="1024"
-							height="1024"
-							loading="lazy"
-							alt="Aplikant adwokacki Klaudiusz Gamza"
-						/>
-					</div>
-					<svg viewBox="0 0 886 886" class="absolute inset-0 w-full h-full pointer-events-none" aria-hidden="true">
-						<defs>
-							<filter id="gamza-background" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
-								<!-- Scale the offset by source alpha so WebKit's transparent edge stays transparent. -->
-								<feColorMatrix type="matrix" values="1 0 0 0 0
-									0 1 0 0 0
-									0 0 1 0 0
-									0 0 -5.1 4.98 0" result="subject" />
-								<!-- Keep the light shirt opaque. -->
-								<feFlood x="34%" y="64%" width="32%" height="36%" flood-color="white" result="shirt" />
-								<feComposite in="SourceGraphic" in2="shirt" operator="in" />
-								<feComposite in2="subject" operator="over" />
-							</filter>
-							<!-- The gold rim is part of the 886 × 886 portrait. Trace its inner edge in source pixels. -->
-							<clipPath id="portrait-rim">
-								<path clip-rule="evenodd" d="M0 0H886V886H0Z
-									M840.2 442
-									C841.1 552.6 788.3 660.9 723.6 727.6
-									C650.1 803.2 550.9 852 438 852.5
-									C330.4 853 228.5 805.7 152.5 727.5
-									C81.8 654.9 35 541.8 34 442
-									C33.1 347.1 73.6 238.9 153.9 157.9
-									C225.1 85.9 326.6 34.8 438 33.9
-									C555.1 32.9 660.6 93 722.5 157.5
-									C798.7 236.7 839.3 336.6 840.2 442Z" />
-							</clipPath>
-						</defs>
-						<image href={portrait.src} width={portrait.width} height={portrait.height} clip-path="url(#portrait-rim)" />
-					</svg>
-				</div>
+				<img
+					slot="portrait"
+					src="/images/klaudiusz-gamza.webp"
+					width="1183"
+					height="1202"
+					loading="lazy"
+					alt="Aplikant adwokacki Klaudiusz Gamza"
+					class="w-full rounded-full"
+				/>
 				<p>
-					Absolwent jednolitych studiów magisterskich na kierunku prawo na Wydziale Nauk Społecznych i Humanistycznych Akademii Humanitas. Aplikant adwokacki przy Okręgowej Radzie Adwokackiej w Katowicach. Słuchacz studiów podyplomowych na kierunku „Prawo Nowych Technologii” w Instytucie Nauk Prawnych Polskiej Akademii Nauk.
+					Absolwent jednolitych studiów magisterskich na kierunku prawo na Wydziale Nauk Społecznych i Humanistycznych Akademii Humanitas. Aplikant adwokacki przy Okręgowej Radzie Adwokackiej w Katowicach. Słuchacz studiów podyplomowych na kierunku „Prawo Nowych Technologii” w Instytucie Nauk Prawnych Polskiej Akademii Nauk w Warszawie.
 				</p>
 				<p>
 					Z praktyką adwokacką związany już od pierwszego semestru studiów, kiedy rozpoczął pracę w charakterze asystenta prawnego w kancelarii adwokackiej. Doświadczenie zawodowe zdobywał w sprawach z zakresu prawa karnego, rodzinnego, cywilnego, gospodarczego oraz prawa pracy, uczestnicząc w obsłudze prawnej klientów indywidualnych i przedsiębiorców.
 				</p>
 				<p>
-					W 2026 roku uzyskał pozytywny wynik egzaminu wstępnego na aplikację adwokacką, zdobywając 130 punktów. Systematycznie rozwija swoje kompetencje zawodowe, uczestnicząc w konferencjach naukowych oraz poszerzając wiedzę prawniczą.
+					W 2026 roku uzyskał pozytywny wynik egzaminu wstępnego na aplikację adwokacką, zdobywając 130 na 150 możliwych punktów. Systematycznie rozwija swoje kompetencje zawodowe, uczestnicząc w konferencjach naukowych oraz poszerzając wiedzę prawniczą.
 				</p>
 				<p>
 					Istotnym elementem jego doświadczenia zawodowego jest wieloletnia praca w charakterze operatora numeru alarmowego 112, która pozwoliła mu rozwinąć umiejętność działania pod presją czasu, analitycznej oceny sytuacji, podejmowania decyzji w warunkach wysokiej odpowiedzialności oraz skutecznej komunikacji w sytuacjach kryzysowych.
@@ -171,15 +140,3 @@ import { Shield, Award, Users } from 'lucide-react';
 
 	<Footer client:load />
 </Layout>
-
-<style>
-	.studio-backdrop {
-		inset: 2%;
-		padding: 2.1%;
-		background: radial-gradient(ellipse at 38% 34%, #d7d9e7, #c8c9d4 53%, #afb3c2);
-	}
-	.gold-frame img {
-		filter: url(#gamza-background);
-		transform: translateY(7%) scale(.94);
-	}
-</style>
